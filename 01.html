@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jirameth Juikumjorn — Curriculum Vitae</title>
+
+  <!-- Google Fonts: Inter & IBM Plex Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'IBM Plex Sans Thai', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --royal-start: #1E40AF;
+      --royal-end: #254EDB;
+    }
+
+    body {
+      font-family: 'Inter', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .sidebar-gradient {
+      background: linear-gradient(165deg, #1E40AF 0%, #254EDB 100%);
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+
+    /* Modal animation */
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-modal-in {
+      animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Print Styles: Exact 1-Page A4 Layout */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #floating-toolbar,
+      .no-print,
+      #project-modal,
+      #toast-container,
+      #contact-view,
+      #skill-filter-bar,
+      #empty-projects-state {
+        display: none !important;
+      }
+
+      #app-shell {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        background: #ffffff !important;
+      }
+
+      #cv-view {
+        display: flex !important;
+        flex-direction: row !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 297mm !important;
+        max-height: 297mm !important;
+        overflow: hidden !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+      }
+
+      #cv-sidebar {
+        width: 74mm !important;
+        min-width: 74mm !important;
+        max-width: 74mm !important;
+        height: 297mm !important;
+        padding: 26px 20px !important;
+        background: linear-gradient(165deg, #1E40AF 0%, #254EDB 100%) !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #cv-main {
+        flex: 1 !important;
+        padding: 26px 26px !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+
+      /* Reset dark mode overrides inside print */
+      #cv-main * {
+        color: inherit;
+      }
+      #cv-main .print-text-dark {
+        color: #0f172a !important;
+      }
+      #cv-main .print-text-muted {
+        color: #475569 !important;
+      }
+      #cv-main .print-border {
+        border-color: #e2e8f0 !important;
+      }
+      #cv-main .print-card {
+        background: #f8fafc !important;
+        border-color: #e2e8f0 !important;
+      }
+      #cv-main .print-badge {
+        background: #eff6ff !important;
+        color: #1e40af !important;
+        border-color: #bfdbfe !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      /* Always show all projects when printing */
+      .project-card {
+        display: block !important;
+        opacity: 1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- Floating Top Toolbar -->
+  <header id="floating-toolbar" class="no-print sticky top-3 z-40 mx-auto max-w-5xl px-4 pt-3">
+    <nav
+      aria-label="CV Controls"
+      class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md px-3.5 py-2.5 shadow-lg shadow-slate-900/5 dark:shadow-black/30"
+    >
+      <!-- Left: Brand / View Switcher -->
+      <div class="flex items-center gap-2">
+        <button
+          id="nav-cv-btn"
+          type="button"
+          onclick="navigateTo('cv')"
+          class="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span data-i18n="nav_cv">CV / Resume</span>
+        </button>
+
+        <button
+          id="nav-contact-btn"
+          type="button"
+          onclick="navigateTo('contact')"
+          class="inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span data-i18n="nav_contact">Contact Me</span>
+        </button>
+      </div>
+
+      <!-- Right: Language, Theme, Print -->
+      <div class="flex items-center gap-2">
+        <!-- Language Toggle -->
+        <button
+          id="lang-toggle-btn"
+          type="button"
+          onclick="toggleLanguage()"
+          title="Switch Language (EN / TH)"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+          <span id="lang-label">EN / TH</span>
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          onclick="toggleTheme()"
+          title="Toggle Dark / Light Mode"
+          class="inline-flex items-center justify-center rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 p-2 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="icon-sun" class="hidden w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Print / Save as PDF -->
+        <button
+          id="print-btn"
+          type="button"
+          onclick="handlePrint()"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white px-3.5 py-1.5 text-xs sm:text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span data-i18n="btn_print">Print / Save PDF</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main id="app-shell" class="mx-auto max-w-5xl px-4 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: CV PAGE ==================== -->
+    <section
+      id="cv-view"
+      class="flex flex-col md:flex-row rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-xl shadow-slate-900/10 dark:shadow-black/40 border border-slate-200/70 dark:border-slate-800"
+    >
+      <!-- LEFT SIDEBAR (Royal Blue Gradient) -->
+      <aside
+        id="cv-sidebar"
+        class="sidebar-gradient w-full md:w-[315px] md:min-w-[315px] text-white p-7 sm:p-8 flex flex-col justify-between"
+      >
+        <div>
+          <!-- Profile Photo (Click to Upload, Default: JJ) -->
+          <div class="flex flex-col items-center text-center mb-7">
+            <input
+              id="avatar-file-input"
+              type="file"
+              accept="image/*"
+              class="hidden"
+              onchange="handleAvatarUpload(event)"
+            />
+            <button
+              type="button"
+              onclick="document.getElementById('avatar-file-input').click()"
+              title="Click to upload profile photo"
+              class="group relative w-28 h-28 rounded-full border-4 border-white/25 bg-white/10 flex items-center justify-center overflow-hidden shadow-lg cursor-pointer focus:outline-none focus:ring-4 focus:ring-white/30 transition-transform hover:scale-[1.02]"
+            >
+              <span id="avatar-initials" class="text-3xl font-extrabold tracking-wider text-white select-none">
+                JJ
+              </span>
+              <img
+                id="avatar-image"
+                src=""
+                alt="Jirameth Juikumjorn"
+                class="hidden w-full h-full object-cover"
+              />
+              <!-- Hover overlay (hidden on print) -->
+              <span
+                class="no-print absolute inset-0 bg-slate-950/55 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-[11px] font-medium text-white px-2"
+              >
+                <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span data-i18n="upload_photo_hint">Upload Photo</span>
+              </span>
+            </button>
+
+            <h1 class="mt-4 text-xl font-bold tracking-tight text-white leading-snug" data-i18n="full_name">
+              Jirameth Juikumjorn
+            </h1>
+            <p class="mt-1 text-xs font-medium text-blue-100/90 tracking-wide uppercase" data-i18n="role_title">
+              Computer Science Student
+            </p>
+          </div>
+
+          <div class="h-px bg-white/15 my-5"></div>
+
+          <!-- Profile Summary -->
+          <div class="mb-6">
+            <h2 class="text-[11px] font-bold uppercase tracking-widest text-blue-200 mb-2.5" data-i18n="sidebar_about_title">
+              Profile
+            </h2>
+            <p class="text-xs leading-relaxed text-blue-50/90" data-i18n="sidebar_about_desc">
+              Undergraduate Computer Science student at RMUTT passionate about building practical Machine Learning systems, Full-stack Web Applications, and Mobile Apps.
+            </p>
+          </div>
+
+          <div class="h-px bg-white/15 my-5"></div>
+
+          <!-- Contact Information -->
+          <div>
+            <h2 class="text-[11px] font-bold uppercase tracking-widest text-blue-200 mb-3.5" data-i18n="sidebar_contact_title">
+              Contact
+            </h2>
+            <ul class="space-y-3 text-xs">
+              <!-- Gmail: Single line guaranteed -->
+              <li class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5 text-blue-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </span>
+                <a
+                  href="mailto:jirameth.juikumjorn@gmail.com"
+                  class="whitespace-nowrap text-[11.5px] font-medium text-white hover:text-blue-200 transition-colors"
+                >
+                  jirameth.juikumjorn@gmail.com
+                </a>
+              </li>
+
+              <!-- Instagram -->
+              <li class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5 text-blue-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                </span>
+                <a
+                  href="https://www.instagram.com/jiiramethh/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-white hover:text-blue-200 transition-colors"
+                >
+                  @jiiramethh
+                </a>
+              </li>
+
+              <!-- Line ID + Copy Button -->
+              <li class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5 text-blue-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                  </span>
+                  <span class="text-xs font-medium text-white">Line: tongla2006</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="copyLineId()"
+                  class="no-print shrink-0 rounded-md bg-white/15 hover:bg-white/25 px-2 py-1 text-[10px] font-semibold text-white transition-colors cursor-pointer"
+                  data-i18n="btn_copy"
+                >
+                  Copy
+                </button>
+              </li>
+
+              <!-- GitHub -->
+              <li class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                  <svg class="w-3.5 h-3.5 text-blue-100" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </span>
+                <a
+                  href="https://github.com/Jirameth26"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-medium text-white hover:text-blue-200 transition-colors"
+                >
+                  github.com/Jirameth26
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Location Note -->
+        <div class="mt-8 pt-4 border-t border-white/15 flex items-center gap-2 text-[11px] text-blue-100/85">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span data-i18n="location_short">Pathum Thani, Thailand</span>
+        </div>
+      </aside>
+
+      <!-- RIGHT MAIN CONTENT -->
+      <div id="cv-main" class="flex-1 p-7 sm:p-9 space-y-7">
+
+        <!-- Education Section -->
+        <section>
+          <div class="flex items-center gap-2.5 pb-2 border-b border-slate-200 dark:border-slate-800 print-border mb-4">
+            <span class="w-2 h-5 rounded-full bg-blue-700 inline-block"></span>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white print-text-dark" data-i18n="sec_education">
+              Education
+            </h2>
+          </div>
+
+          <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 print-card">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white print-text-dark" data-i18n="edu_uni">
+                  Rajamangala University of Technology Thanyaburi (RMUTT)
+                </h3>
+                <p class="text-xs sm:text-sm font-medium text-blue-700 dark:text-blue-400 mt-0.5" data-i18n="edu_degree">
+                  B.Sc. in Computer Science (Undergraduate Student)
+                </p>
+              </div>
+              <span class="inline-flex items-center rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-2.5 py-0.5 text-[11px] font-semibold text-blue-800 dark:text-blue-300 print-badge" data-i18n="edu_status">
+                Undergraduate
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section>
+          <div class="flex items-center gap-2.5 pb-2 border-b border-slate-200 dark:border-slate-800 print-border mb-4">
+            <span class="w-2 h-5 rounded-full bg-blue-700 inline-block"></span>
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white print-text-dark" data-i18n="sec_skills">
+              Technical Skills
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3.5">
+            <!-- Machine Learning -->
+            <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 p-3.5 print-card">
+              <div class="text-xs font-bold text-slate-800 dark:text-slate-200 print-text-dark mb-2" data-i18n="skill_cat_ml">
+                Machine Learning
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 px-2.5 py-1 text-[11px] font-medium text-blue-800 dark:text-blue-300 print-badge">Python</span>
+                <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 px-2.5 py-1 text-[11px] font-medium text-blue-800 dark:text-blue-300 print-badge">TensorFlow / Keras</span>
+                <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 px-2.5 py-1 text-[11px] font-medium text-blue-800 dark:text-blue-300 print-badge">MobileNetV2</span>
+                <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 px-2.5 py-1 text-[11px] font-medium text-blue-800 dark:text-blue-300 print-badge">OpenCV</span>
+                <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 px-2.5 py-1 text-[11px] font-medium text-blue-800 dark:text-blue-300 print-badge">scikit-learn</span>
+                <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 px-2.5 py-1 text-[11px] font-medium text-blue-800 dark:text-blue-300 print-badge">Streamlit</span>
+              </div>
+            </div>
+
+            <!-- Web Application -->
+            <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 p-3.5 print-card">
+              <div class="text-xs font-bold text-slate-800 dark:text-slate-200 print-text-dark mb-2" data-i18n="skill_cat_web">
+                Web Application
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 px-2.5 py-1 text-[11px] font-medium text-blue-800 dark:text-blue-300 print-badge">HTML</span>
+                <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 px-2.5 py-1 text-[11px] font-medium text-blue-800 dark:text-blue-300 print-badge">CSS</span>
+                <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 px-2.5 py-1 text-[11px] font-medium text-blue-800 dark:text-blue-300 print-badge">JavaScript</span>
+                <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 px-2.5 py-1 text-[11px] font-medium text-blue-800 dark:text-blue-300 print-badge">PHP</span>
+                <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 px-2.5 py-1 text-[11px] font-medium text-blue-800 dark:text-blue-300 print-badge">MySQL / phpMyAdmin</span>
+              </div>
+            </div>
+
+            <!-- Mobile App -->
+            <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 p-3.5 print-card">
+              <div class="text-xs font-bold text-slate-800 dark:text-slate-200 print-text-dark mb-2" data-i18n="skill_cat_mobile">
+                Mobile App
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 px-2.5 py-1 text-[11px] font-medium text-blue-800 dark:text-blue-300 print-badge">Dart</span>
+                <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 px-2.5 py-1 text-[11px] font-medium text-blue-800 dark:text-blue-300 print-badge">Flutter</span>
+                <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800 px-2.5 py-1 text-[11px] font-medium text-blue-800 dark:text-blue-300 print-badge">Android Development</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects Section + Interactive Skill Filter -->
+        <section>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800 print-border mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-5 rounded-full bg-blue-700 inline-block"></span>
+              <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white print-text-dark" data-i18n="sec_projects">
+                Projects
+              </h2>
+            </div>
+
+            <!-- Interactive Skill Filter -->
+            <div id="skill-filter-bar" class="no-print flex flex-wrap gap-1.5" role="group" aria-label="Filter projects by skill">
+              <button type="button" data-filter="all" onclick="filterProjects('all')" class="filter-btn rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer" data-i18n="filter_all">All</button>
+              <button type="button" data-filter="ml" onclick="filterProjects('ml')" class="filter-btn rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer">Machine Learning</button>
+              <button type="button" data-filter="web" onclick="filterProjects('web')" class="filter-btn rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer">Web Application</button>
+            </div>
+          </div>
+
+          <div id="projects-list" class="space-y-3.5">
+            <!-- Project 1: Smart Recycling Bin -->
+            <article
+              data-category="ml"
+              onclick="openProjectModal('recycling')"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('recycling');}"
+              class="project-card group rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-white dark:hover:bg-slate-800/70 p-4 transition-all cursor-pointer print-card"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors print-text-dark" data-i18n="proj1_title">
+                      Smart Recycling Bin
+                    </h3>
+                    <span class="rounded-md bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300 print-badge">
+                      Machine Learning
+                    </span>
+                  </div>
+                  <p class="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-slate-300 print-text-muted" data-i18n="proj1_desc">
+                    Intelligent waste sorting system powered by Computer Vision & Machine Learning (Python, MobileNetV2, OpenCV, Streamlit) enforcing a 95% minimum confidence threshold to accurately separate recyclable waste from general waste.
+                  </p>
+                </div>
+                <span class="no-print shrink-0 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[10.5px] font-medium text-slate-600 dark:text-slate-300 print-badge">Python</span>
+                  <span class="rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[10.5px] font-medium text-slate-600 dark:text-slate-300 print-badge">MobileNetV2</span>
+                  <span class="rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[10.5px] font-medium text-slate-600 dark:text-slate-300 print-badge">OpenCV</span>
+                  <span class="rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[10.5px] font-medium text-slate-600 dark:text-slate-300 print-badge">Streamlit</span>
+                </div>
+                <span class="no-print text-[11px] font-semibold text-blue-700 dark:text-blue-400 group-hover:underline" data-i18n="view_details">
+                  View Details →
+                </span>
+              </div>
+            </article>
+
+            <!-- Project 2: Website for Found & Lost Items -->
+            <article
+              data-category="web"
+              onclick="openProjectModal('lostfound')"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProjectModal('lostfound');}"
+              class="project-card group rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-white dark:hover:bg-slate-800/70 p-4 transition-all cursor-pointer print-card"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors print-text-dark" data-i18n="proj2_title">
+                      Website for Found &amp; Lost Items
+                    </h3>
+                    <span class="rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:text-blue-300 print-badge">
+                      Web Application
+                    </span>
+                  </div>
+                  <p class="mt-1.5 text-xs sm:text-[13px] leading-relaxed text-slate-600 dark:text-slate-300 print-text-muted" data-i18n="proj2_desc">
+                    Full-stack web application for reporting lost and found items (HTML/CSS, JavaScript, PHP, MySQL), supporting item submission, real-time search, and return status tracking.
+                  </p>
+                </div>
+                <span class="no-print shrink-0 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mt-0.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </span>
+              </div>
+
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[10.5px] font-medium text-slate-600 dark:text-slate-300 print-badge">HTML / CSS</span>
+                  <span class="rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[10.5px] font-medium text-slate-600 dark:text-slate-300 print-badge">JavaScript</span>
+                  <span class="rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[10.5px] font-medium text-slate-600 dark:text-slate-300 print-badge">PHP</span>
+                  <span class="rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-0.5 text-[10.5px] font-medium text-slate-600 dark:text-slate-300 print-badge">MySQL</span>
+                </div>
+                <span class="no-print text-[11px] font-semibold text-blue-700 dark:text-blue-400 group-hover:underline" data-i18n="view_details">
+                  View Details →
+                </span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Empty State when filtering Mobile App -->
+          <div
+            id="empty-projects-state"
+            class="hidden rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30 p-6 text-center"
+          >
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300" data-i18n="empty_filter_msg">
+              No featured projects in this category yet — currently building Mobile App projects with Dart &amp; Flutter.
+            </p>
+            <button
+              type="button"
+              onclick="filterProjects('all')"
+              class="mt-3 inline-flex items-center rounded-lg bg-blue-700 hover:bg-blue-800 text-white px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+              data-i18n="btn_show_all_projects"
+            >
+              Show All Projects
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CONTACT PAGE (#contact) ==================== -->
+    <section
+      id="contact-view"
+      class="hidden rounded-2xl overflow-hidden bg-white dark:bg-slate-900 shadow-xl shadow-slate-900/10 dark:shadow-black/40 border border-slate-200/70 dark:border-slate-800"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Left Column: GET IN TOUCH & Direct Channels -->
+        <div class="md:col-span-5 sidebar-gradient text-white p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <span class="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-blue-100 mb-4" data-i18n="contact_badge">
+              Internship &amp; Collaboration
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              GET IN TOUCH
+            </h1>
+            <p class="mt-3 text-xs sm:text-sm leading-relaxed text-blue-50/95" data-i18n="contact_intro">
+              I am actively seeking internship opportunities in Machine Learning, Web Application, or Mobile App development. If your company or organization is interested, please feel free to send a message via the form or reach out directly through the channels below.
+            </p>
+
+            <!-- Contact Channel Cards -->
+            <div class="mt-7 space-y-3">
+              <!-- Email Card -->
+              <a
+                href="mailto:jirameth.juikumjorn@gmail.com"
+                class="flex items-center gap-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 p-3 transition-colors"
+              >
+                <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <div class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Gmail</div>
+                  <div class="text-xs font-medium text-white truncate">jirameth.juikumjorn@gmail.com</div>
+                </div>
+              </a>
+
+              <!-- Line ID Card -->
+              <div class="flex items-center justify-between gap-2 rounded-xl bg-white/10 border border-white/15 p-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Line ID</div>
+                    <div class="text-xs font-medium text-white">tongla2006</div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="copyLineId()"
+                  class="rounded-lg bg-white/15 hover:bg-white/25 px-2.5 py-1 text-[11px] font-semibold text-white transition-colors cursor-pointer"
+                  data-i18n="btn_copy"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <!-- GitHub & Instagram Row -->
+              <div class="grid grid-cols-2 gap-3">
+                <a
+                  href="https://github.com/Jirameth26"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 p-3 transition-colors"
+                >
+                  <svg class="w-4 h-4 text-white shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                  <div class="min-w-0">
+                    <div class="text-[10px] text-blue-200 font-semibold">GitHub</div>
+                    <div class="text-xs font-medium text-white truncate">Jirameth26</div>
+                  </div>
+                </a>
+
+                <a
+                  href="https://www.instagram.com/jiiramethh/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center gap-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 p-3 transition-colors"
+                >
+                  <svg class="w-4 h-4 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                  <div class="min-w-0">
+                    <div class="text-[10px] text-blue-200 font-semibold">Instagram</div>
+                    <div class="text-xs font-medium text-white truncate">@jiiramethh</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Campus Location -->
+          <div class="mt-8 pt-4 border-t border-white/15 flex items-start gap-2.5 text-xs text-blue-100">
+            <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <div>
+              <div class="font-semibold text-white" data-i18n="contact_location_title">Study Location</div>
+              <div class="text-blue-100/90 mt-0.5" data-i18n="contact_location_desc">
+                Rajamangala University of Technology Thanyaburi (RMUTT), Pathum Thani
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Contact Form -->
+        <div class="md:col-span-7 p-7 sm:p-9">
+          <div class="flex items-center justify-between gap-3 mb-6">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white" data-i18n="form_heading">
+                Send a Message
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="form_subheading">
+                Fill out the form below to preview your message or open your email client directly.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="navigateTo('cv')"
+              class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+              data-i18n="btn_back_cv"
+            >
+              ← Back to CV
+            </button>
+          </div>
+
+          <form id="contact-form" onsubmit="handleContactSubmit(event)" novalidate class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="cf-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="form_name_label">
+                  Full Name / Company *
+                </label>
+                <input
+                  id="cf-name"
+                  type="text"
+                  required
+                  placeholder="e.g. Somchai / Tech Co., Ltd."
+                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                />
+                <p id="err-name" class="hidden mt-1 text-[11px] text-red-600 dark:text-red-400"></p>
+              </div>
+
+              <div>
+                <label for="cf-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="form_email_label">
+                  Reply Email *
+                </label>
+                <input
+                  id="cf-email"
+                  type="email"
+                  required
+                  placeholder="hr@company.com"
+                  class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                />
+                <p id="err-email" class="hidden mt-1 text-[11px] text-red-600 dark:text-red-400"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="cf-subject" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="form_subject_label">
+                Subject *
+              </label>
+              <input
+                id="cf-subject"
+                type="text"
+                required
+                placeholder="Internship Opportunity / Project Inquiry"
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+              />
+              <p id="err-subject" class="hidden mt-1 text-[11px] text-red-600 dark:text-red-400"></p>
+            </div>
+
+            <div>
+              <label for="cf-message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5" data-i18n="form_message_label">
+                Message *
+              </label>
+              <textarea
+                id="cf-message"
+                rows="4"
+                required
+                placeholder="Write your message here..."
+                class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20 resize-y"
+              ></textarea>
+              <p id="err-message" class="hidden mt-1 text-[11px] text-red-600 dark:text-red-400"></p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="submit"
+                class="inline-flex items-center gap-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white px-5 py-2.5 text-sm font-semibold shadow-sm transition-colors cursor-pointer"
+                data-i18n="form_submit_btn"
+              >
+                Submit Message
+              </button>
+
+              <a
+                id="direct-mailto-btn"
+                href="mailto:jirameth.juikumjorn@gmail.com"
+                onclick="updateMailtoLink()"
+                class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 transition-colors"
+              >
+                <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                <span data-i18n="form_mailto_btn">Open Email App</span>
+              </a>
+            </div>
+          </form>
+
+          <!-- Submission Summary Box -->
+          <div
+            id="contact-summary"
+            class="hidden mt-6 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/40 p-5"
+          >
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-sm font-bold text-emerald-900 dark:text-emerald-200" data-i18n="summary_title">
+                  Message Ready!
+                </h3>
+                <p class="text-xs text-emerald-800/90 dark:text-emerald-300/90 mt-1" data-i18n="summary_subtitle">
+                  Your message details have been validated. Click "Send via Email App" below to dispatch it directly to jirameth.juikumjorn@gmail.com.
+                </p>
+
+                <div class="mt-3 rounded-lg bg-white/80 dark:bg-slate-900/70 border border-emerald-200/70 dark:border-emerald-800/60 p-3 text-xs space-y-1.5 text-slate-700 dark:text-slate-200">
+                  <div><span class="font-semibold" data-i18n="summary_from">From:</span> <span id="sum-name"></span> (<span id="sum-email"></span>)</div>
+                  <div><span class="font-semibold" data-i18n="summary_subject">Subject:</span> <span id="sum-subject"></span></div>
+                  <div class="whitespace-pre-wrap"><span class="font-semibold" data-i18n="summary_message">Message:</span> <span id="sum-message"></span></div>
+                </div>
+
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <a
+                    id="summary-mailto-link"
+                    href="mailto:jirameth.juikumjorn@gmail.com"
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 text-xs font-semibold transition-colors"
+                    data-i18n="summary_send_btn"
+                  >
+                    Send via Email App →
+                  </a>
+                  <button
+                    type="button"
+                    onclick="resetContactForm()"
+                    class="inline-flex items-center rounded-lg border border-emerald-300 dark:border-emerald-700 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 px-3 py-2 text-xs font-semibold text-emerald-900 dark:text-emerald-200 transition-colors cursor-pointer"
+                    data-i18n="summary_reset_btn"
+                  >
+                    New Message
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div
+    id="project-modal"
+    class="no-print hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    onclick="handleModalBackdropClick(event)"
+  >
+    <div
+      id="modal-card"
+      class="animate-modal-in w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden"
+    >
+      <!-- Modal Header -->
+      <div class="sidebar-gradient px-6 py-5 text-white flex items-start justify-between gap-4">
+        <div>
+          <span id="modal-category" class="inline-block rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-100 mb-1.5"></span>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-white"></h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          aria-label="Close modal"
+          class="rounded-lg bg-white/10 hover:bg-white/20 p-1.5 text-white transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-4 max-h-[75vh] overflow-y-auto text-sm">
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-1" data-i18n="modal_problem_label">
+            Problem Solved
+          </h4>
+          <p id="modal-problem" class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-1" data-i18n="modal_arch_label">
+            System Architecture &amp; Workflow
+          </h4>
+          <p id="modal-arch" class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-300"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400 mb-2" data-i18n="modal_tech_label">
+            Technologies Used
+          </h4>
+          <div id="modal-tech" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          class="rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 px-4 py-1.5 text-xs font-semibold text-slate-800 dark:text-slate-100 transition-colors cursor-pointer"
+          data-i18n="modal_close_btn"
+        >
+          Close (Esc)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Safe Storage Helper (prevents errors in restricted sandbox/iframe)
+    const safeStorage = {
+      get(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+      },
+      set(key, val) {
+        try { localStorage.setItem(key, val); } catch { /* ignore */ }
+      }
+    };
+
+    // Translations Dictionary (EN & TH)
+    const i18n = {
+      en: {
+        nav_cv: "CV / Resume",
+        nav_contact: "Contact Me",
+        btn_print: "Print / Save PDF",
+        upload_photo_hint: "Upload Photo",
+        full_name: "Jirameth Juikumjorn",
+        role_title: "Computer Science Student",
+        sidebar_about_title: "Profile",
+        sidebar_about_desc: "Undergraduate Computer Science student at RMUTT passionate about building practical Machine Learning systems, Full-stack Web Applications, and Mobile Apps.",
+        sidebar_contact_title: "Contact",
+        btn_copy: "Copy",
+        location_short: "Pathum Thani, Thailand",
+        sec_education: "Education",
+        edu_uni: "Rajamangala University of Technology Thanyaburi (RMUTT)",
+        edu_degree: "B.Sc. in Computer Science (Undergraduate Student)",
+        edu_status: "Undergraduate",
+        sec_skills: "Technical Skills",
+        skill_cat_ml: "Machine Learning",
+        skill_cat_web: "Web Application",
+        skill_cat_mobile: "Mobile App",
+        sec_projects: "Projects",
+        filter_all: "All",
+        proj1_title: "Smart Recycling Bin",
+        proj1_desc: "Intelligent waste sorting system powered by Computer Vision & Machine Learning (Python, MobileNetV2, OpenCV, Streamlit) enforcing a 95% minimum confidence threshold to accurately separate recyclable waste from general waste.",
+        proj2_title: "Website for Found & Lost Items",
+        proj2_desc: "Full-stack web application for reporting lost and found items (HTML/CSS, JavaScript, PHP, MySQL), supporting item submission, real-time search, and return status tracking.",
+        view_details: "View Details →",
+        empty_filter_msg: "No featured projects in this category yet — currently building Mobile App projects with Dart & Flutter.",
+        btn_show_all_projects: "Show All Projects",
+        contact_badge: "Internship & Collaboration",
+        contact_intro: "I am actively seeking internship opportunities in Machine Learning, Web Application, or Mobile App development. If your company or organization is interested, please feel free to send a message via the form or reach out directly through the channels below.",
+        contact_location_title: "Study Location",
+        contact_location_desc: "Rajamangala University of Technology Thanyaburi (RMUTT), Pathum Thani",
+        form_heading: "Send a Message",
+        form_subheading: "Fill out the form below to preview your message or open your email client directly.",
+        btn_back_cv: "← Back to CV",
+        form_name_label: "Full Name / Company *",
+        form_email_label: "Reply Email *",
+        form_subject_label: "Subject *",
+        form_message_label: "Message *",
+        form_submit_btn: "Submit Message",
+        form_mailto_btn: "Open Email App",
+        summary_title: "Message Ready!",
+        summary_subtitle: "Your message details have been validated. Click \"Send via Email App\" below to dispatch it directly to jirameth.juikumjorn@gmail.com.",
+        summary_from: "From:",
+        summary_subject: "Subject:",
+        summary_message: "Message:",
+        summary_send_btn: "Send via Email App →",
+        summary_reset_btn: "New Message",
+        modal_problem_label: "Problem Solved",
+        modal_arch_label: "System Architecture & Workflow",
+        modal_tech_label: "Technologies Used",
+        modal_close_btn: "Close (Esc)",
+        toast_line_copied: "Copied Line ID: tongla2006",
+        toast_photo_updated: "Profile photo updated!",
+        err_required: "This field is required.",
+        err_email: "Please enter a valid email address."
+      },
+      th: {
+        nav_cv: "เรซูเม่ / CV",
+        nav_contact: "ติดต่อฉัน",
+        btn_print: "พิมพ์ / บันทึก PDF",
+        upload_photo_hint: "อัปโหลดรูป",
+        full_name: "จิรเมธ จุ้ยกำจร",
+        role_title: "นักศึกษาสาขาวิทยาการคอมพิวเตอร์",
+        sidebar_about_title: "ข้อมูลโดยย่อ",
+        sidebar_about_desc: "นักศึกษาปริญญาตรี สาขาวิทยาการคอมพิวเตอร์ มทร.ธัญบุรี มีความสนใจในการพัฒนาระบบ Machine Learning, เว็บแอปพลิเคชัน Full-stack และแอปพลิเคชันมือถือ",
+        sidebar_contact_title: "ช่องทางติดต่อ",
+        btn_copy: "คัดลอก",
+        location_short: "จ.ปทุมธานี ประเทศไทย",
+        sec_education: "การศึกษา",
+        edu_uni: "มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (RMUTT)",
+        edu_degree: "วิทยาศาสตรบัณฑิต สาขาวิทยาการคอมพิวเตอร์ (นักศึกษาระดับปริญญาตรี)",
+        edu_status: "กำลังศึกษา",
+        sec_skills: "ทักษะความสามารถ",
+        skill_cat_ml: "Machine Learning",
+        skill_cat_web: "Web Application",
+        skill_cat_mobile: "Mobile App",
+        sec_projects: "ผลงานโปรเจกต์",
+        filter_all: "ทั้งหมด",
+        proj1_title: "Smart Recycling Bin (ถังขยะคัดแยกอัจฉริยะ)",
+        proj1_desc: "ระบบคัดแยกขยะอัจฉริยะด้วย Computer Vision & Machine Learning (Python, MobileNetV2, OpenCV, Streamlit) ใช้ค่าความมั่นใจขั้นต่ำ 95% เพื่อแยกขยะรีไซเคิลและขยะทั่วไปได้อย่างแม่นยำ",
+        proj2_title: "Website for Found & Lost Items (เว็บแจ้งของหาย-เก็บได้)",
+        proj2_desc: "เว็บแอปพลิเคชันแจ้งของหายและเก็บของได้แบบ Full-stack (HTML/CSS, JavaScript, PHP, MySQL) รองรับการแจ้ง ค้นหา และติดตามสถานะการรับของคืน",
+        view_details: "ดูรายละเอียด →",
+        empty_filter_msg: "ยังไม่มีโปรเจกต์เด่นในหมวดนี้ — กำลังพัฒนาผลงานด้าน Mobile App ด้วย Dart & Flutter",
+        btn_show_all_projects: "แสดงโปรเจกต์ทั้งหมด",
+        contact_badge: "เปิดรับโอกาสฝึกงานและร่วมงาน",
+        contact_intro: "ผมกำลังสนใจและมองหาโอกาสในการฝึกงานด้าน Machine Learning, Web Application หรือ Mobile App หากบริษัทหรือองค์กรใดสนใจ สามารถส่งข้อความติดต่อผ่านแบบฟอร์มหรือช่องทางด้านล่างได้โดยตรง",
+        contact_location_title: "สถานที่ศึกษา",
+        contact_location_desc: "มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี (RMUTT) จ.ปทุมธานี",
+        form_heading: "ส่งข้อความติดต่อ",
+        form_subheading: "กรอกข้อมูลด้านล่างเพื่อตรวจสอบรายละเอียดหรือเปิดแอปอีเมลส่งตรงถึงผม",
+        btn_back_cv: "← กลับหน้า CV",
+        form_name_label: "ชื่อ-นามสกุล / บริษัท *",
+        form_email_label: "อีเมลติดต่อกลับ *",
+        form_subject_label: "หัวข้อ *",
+        form_message_label: "ข้อความ *",
+        form_submit_btn: "ส่งข้อความ",
+        form_mailto_btn: "เปิดแอปอีเมล",
+        summary_title: "เตรียมข้อมูลข้อความเรียบร้อย!",
+        summary_subtitle: "ตรวจสอบข้อมูลเรียบร้อยแล้ว กดปุ่ม \"ส่งผ่านแอปอีเมล\" ด้านล่างเพื่อส่งตรงไปยัง jirameth.juikumjorn@gmail.com",
+        summary_from: "จาก:",
+        summary_subject: "หัวข้อ:",
+        summary_message: "ข้อความ:",
+        summary_send_btn: "ส่งผ่านแอปอีเมล →",
+        summary_reset_btn: "ส่งข้อความใหม่",
+        modal_problem_label: "ปัญหาที่แก้ไข",
+        modal_arch_label: "สถาปัตยกรรมระบบและการทำงาน",
+        modal_tech_label: "เทคโนโลยีที่ใช้",
+        modal_close_btn: "ปิดหน้าต่าง (Esc)",
+        toast_line_copied: "คัดลอก Line ID: tongla2006 แล้ว",
+        toast_photo_updated: "อัปเดตรูปโปรไฟล์เรียบร้อยแล้ว!",
+        err_required: "กรุณากรอกข้อมูลในช่องนี้",
+        err_email: "กรุณากรอกรูปแบบอีเมลให้ถูกต้อง"
+      }
+    };
+
+    // Detailed Project Data for Modal
+    const projectDetails = {
+      recycling: {
+        category: "Machine Learning • Computer Vision",
+        title: {
+          en: "Smart Recycling Bin",
+          th: "Smart Recycling Bin (ระบบคัดแยกขยะอัจฉริยะ)"
+        },
+        problem: {
+          en: "Improper waste sorting at the source contaminates recyclable materials and reduces recycling efficiency. Manual sorting is slow and error-prone, creating a need for automated, high-confidence classification.",
+          th: "การทิ้งขยะไม่ถูกประเภทตั้งแต่ต้นทางทำให้ขยะรีไซเคิลเกิดการปนเปื้อนและลดประสิทธิภาพการนำไปใช้ใหม่ จึงต้องมีระบบคัดแยกอัตโนมัติที่มีความแม่นยำสูงเพื่อลดความผิดพลาด"
+        },
+        arch: {
+          en: "1) Real-time camera frame capture and preprocessing via OpenCV. 2) Transfer-learning image classification using MobileNetV2 (TensorFlow/Keras). 3) Strict 95% confidence threshold gate to prevent false positives—items below 95% are routed safely to general waste. 4) Interactive monitoring dashboard built with Streamlit.",
+          th: "1) รับภาพจากกล้องแบบเรียลไทม์และปรับแต่งภาพด้วย OpenCV 2) จำแนกประเภทขยะด้วยโมเดล MobileNetV2 (Transfer Learning) 3) กำหนดเกณฑ์ความมั่นใจขั้นต่ำ 95% หากต่ำกว่าเกณฑ์จะคัดแยกเป็นขยะทั่วไปเพื่อความแม่นยำ 4) แสดงผลสถิติและการทำนายผ่านหน้าเว็บ Streamlit"
+        },
+        tech: ["Python", "TensorFlow / Keras", "MobileNetV2", "OpenCV", "scikit-learn", "Streamlit"]
+      },
+      lostfound: {
+        category: "Full-Stack Web Application",
+        title: {
+          en: "Website for Found & Lost Items",
+          th: "Website for Found & Lost Items (เว็บแจ้งของหาย-เก็บได้)"
+        },
+        problem: {
+          en: "On university campuses, lost items are often posted across fragmented chat groups or notice boards, making it hard for owners to search, verify ownership, and track item recovery.",
+          th: "ในพื้นที่มหาวิทยาลัย การแจ้งของหายมักกระจัดกระจายตามกลุ่มแชตหรือบอร์ดประกาศ ทำให้เจ้าของค้นหาได้ยากและไม่สามารถติดตามสถานะการรับคืนได้อย่างเป็นระบบ"
+        },
+        arch: {
+          en: "1) Responsive frontend built with HTML5, CSS3, and Vanilla JavaScript for dynamic filtering and form validation. 2) Server-side business logic and REST-style form handling in PHP. 3) Relational database schema in MySQL (managed via phpMyAdmin) storing item categories, locations, images, and claim status.",
+          th: "1) ส่วนหน้าเว็บพัฒนาด้วย HTML5, CSS3 และ JavaScript รองรับการกรองข้อมูลและตรวจสอบฟอร์ม 2) ระบบหลังบ้านประมวลผลด้วย PHP สำหรับบันทึกและอัปเดตสถานะสิ่งของ 3) จัดเก็บข้อมูลหมวดหมู่ สถานที่ รูปภาพ และสถานะการรับคืนในฐานข้อมูล MySQL ผ่าน phpMyAdmin"
+        },
+        tech: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL", "phpMyAdmin"]
+      }
+    };
+
+    // App State
+    let currentLang = safeStorage.get("cv_lang") === "th" ? "th" : "en";
+    let currentTheme = safeStorage.get("cv_theme") || "light";
+    let currentView = "cv";
+    let currentFilter = "all";
+    let activeModalKey = null;
+
+    // Initialize App
+    document.addEventListener("DOMContentLoaded", () => {
+      applyTheme(currentTheme);
+      applyLanguage(currentLang);
+      loadSavedAvatar();
+      filterProjects("all");
+      syncViewFromHash();
+
+      window.addEventListener("hashchange", syncViewFromHash);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && activeModalKey) {
+          closeProjectModal();
+        }
+      });
+    });
+
+    // Safe Hash Navigation (works inside sandboxed iframes too)
+    function syncViewFromHash() {
+      let hash = "";
+      try {
+        hash = (window.location.hash || "").toLowerCase();
+      } catch {
+        hash = "";
+      }
+      if (hash === "#contact") {
+        setView("contact", false);
+      } else {
+        setView("cv", false);
+      }
+    }
+
+    function navigateTo(view) {
+      setView(view, true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setView(view, updateHash) {
+      currentView = view === "contact" ? "contact" : "cv";
+      const cvEl = document.getElementById("cv-view");
+      const contactEl = document.getElementById("contact-view");
+      const navCvBtn = document.getElementById("nav-cv-btn");
+      const navContactBtn = document.getElementById("nav-contact-btn");
+
+      if (currentView === "contact") {
+        cvEl.classList.add("hidden");
+        contactEl.classList.remove("hidden");
+        navContactBtn.className = "inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold bg-blue-700 text-white shadow-sm transition-all cursor-pointer";
+        navCvBtn.className = "inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer";
+      } else {
+        contactEl.classList.add("hidden");
+        cvEl.classList.remove("hidden");
+        navCvBtn.className = "inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold bg-blue-700 text-white shadow-sm transition-all cursor-pointer";
+        navContactBtn.className = "inline-flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer";
+      }
+
+      if (updateHash) {
+        const targetHash = currentView === "contact" ? "#contact" : "#cv";
+        try {
+          if (window.location.hash !== targetHash) {
+            window.location.hash = targetHash;
+          }
+        } catch {
+          // Ignore if sandboxed iframe restricts hash mutation
+        }
+      }
+    }
+
+    // Language Switcher
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "th" : "en";
+      safeStorage.set("cv_lang", currentLang);
+      applyLanguage(currentLang);
+      if (activeModalKey) {
+        renderModalContent(activeModalKey);
+      }
+    }
+
+    function applyLanguage(lang) {
+      document.documentElement.lang = lang;
+      const dict = i18n[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+
+      const langLabel = document.getElementById("lang-label");
+      if (langLabel) {
+        langLabel.textContent = lang === "en" ? "EN → TH" : "TH → EN";
+      }
+    }
+
+    // Theme Switcher (Dark / Light)
+    function toggleTheme() {
+      currentTheme = currentTheme === "dark" ? "light" : "dark";
+      safeStorage.set("cv_theme", currentTheme);
+      applyTheme(currentTheme);
+    }
+
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      const sun = document.getElementById("icon-sun");
+      const moon = document.getElementById("icon-moon");
+
+      if (theme === "dark") {
+        html.classList.add("dark");
+        sun.classList.remove("hidden");
+        moon.classList.add("hidden");
+      } else {
+        html.classList.remove("dark");
+        sun.classList.add("hidden");
+        moon.classList.remove("hidden");
+      }
+    }
+
+    // Print / Save PDF
+    function handlePrint() {
+      if (currentView !== "cv") {
+        setView("cv", false);
+      }
+      setTimeout(() => {
+        window.print();
+      }, 60);
+    }
+
+    // Avatar Upload + localStorage
+    function loadSavedAvatar() {
+      const saved = safeStorage.get("cv_avatar_data");
+      if (saved) {
+        showAvatarImage(saved);
+      }
+    }
+
+    function handleAvatarUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const dataUrl = e.target.result;
+        showAvatarImage(dataUrl);
+        safeStorage.set("cv_avatar_data", dataUrl);
+        showToast(i18n[currentLang].toast_photo_updated);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showAvatarImage(src) {
+      const img = document.getElementById("avatar-image");
+      const initials = document.getElementById("avatar-initials");
+      img.src = src;
+      img.classList.remove("hidden");
+      initials.classList.add("hidden");
+    }
+
+    // Copy Line ID + Toast
+    function copyLineId() {
+      const lineId = "tongla2006";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lineId).then(() => {
+          showToast(i18n[currentLang].toast_line_copied);
+        }).catch(() => {
+          fallbackCopy(lineId);
+        });
+      } else {
+        fallbackCopy(lineId);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(i18n[currentLang].toast_line_copied);
+      } catch { /* ignore */ }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "pointer-events-auto flex items-center gap-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 text-xs font-semibold shadow-lg transition-all duration-300";
+      toast.innerHTML = `
+        <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(6px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    // Interactive Skill Filter
+    function filterProjects(category) {
+      currentFilter = category;
+      const cards = document.querySelectorAll(".project-card");
+      const emptyState = document.getElementById("empty-projects-state");
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const cardCat = card.getAttribute("data-category");
+        if (category === "all" || cardCat === category) {
+          card.classList.remove("hidden");
+          visibleCount++;
+        } else {
+          card.classList.add("hidden");
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove("hidden");
+      } else {
+        emptyState.classList.add("hidden");
+      }
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        const isSelected = btn.getAttribute("data-filter") === category;
+        btn.className = isSelected
+          ? "filter-btn rounded-lg px-2.5 py-1 text-[11px] font-semibold bg-blue-700 text-white shadow-sm transition-all cursor-pointer"
+          : "filter-btn rounded-lg px-2.5 py-1 text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer";
+      });
+    }
+
+    // Project Detail Modal
+    function openProjectModal(key) {
+      activeModalKey = key;
+      renderModalContent(key);
+      const modal = document.getElementById("project-modal");
+      modal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function renderModalContent(key) {
+      const data = projectDetails[key];
+      if (!data) return;
+      document.getElementById("modal-category").textContent = data.category;
+      document.getElementById("modal-title").textContent = data.title[currentLang];
+      document.getElementById("modal-problem").textContent = data.problem[currentLang];
+      document.getElementById("modal-arch").textContent = data.arch[currentLang];
+
+      const techContainer = document.getElementById("modal-tech");
+      techContainer.innerHTML = "";
+      data.tech.forEach((t) => {
+        const badge = document.createElement("span");
+        badge.className = "rounded-md bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-2.5 py-1 text-xs font-medium text-blue-800 dark:text-blue-300";
+        badge.textContent = t;
+        techContainer.appendChild(badge);
+      });
+    }
+
+    function closeProjectModal() {
+      activeModalKey = null;
+      const modal = document.getElementById("project-modal");
+      modal.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target === document.getElementById("project-modal")) {
+        closeProjectModal();
+      }
+    }
+
+    // Contact Form Validation & Mailto Builder
+    function buildMailtoHref(name, email, subject, message) {
+      const sub = encodeURIComponent(subject || "Inquiry from CV Website");
+      const bodyText = name || email || message
+        ? `From: ${name || "-"} (${email || "-"})\n\n${message || ""}`
+        : "";
+      const body = encodeURIComponent(bodyText);
+      return `mailto:jirameth.juikumjorn@gmail.com?subject=${sub}&body=${body}`;
+    }
+
+    function updateMailtoLink() {
+      const name = document.getElementById("cf-name").value.trim();
+      const email = document.getElementById("cf-email").value.trim();
+      const subject = document.getElementById("cf-subject").value.trim();
+      const message = document.getElementById("cf-message").value.trim();
+      document.getElementById("direct-mailto-btn").href = buildMailtoHref(name, email, subject, message);
+    }
+
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const dict = i18n[currentLang];
+
+      const nameEl = document.getElementById("cf-name");
+      const emailEl = document.getElementById("cf-email");
+      const subjectEl = document.getElementById("cf-subject");
+      const messageEl = document.getElementById("cf-message");
+
+      const errName = document.getElementById("err-name");
+      const errEmail = document.getElementById("err-email");
+      const errSubject = document.getElementById("err-subject");
+      const errMessage = document.getElementById("err-message");
+
+      [errName, errEmail, errSubject, errMessage].forEach((el) => el.classList.add("hidden"));
+
+      let valid = true;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!nameEl.value.trim()) {
+        errName.textContent = dict.err_required;
+        errName.classList.remove("hidden");
+        valid = false;
+      }
+      if (!emailEl.value.trim()) {
+        errEmail.textContent = dict.err_required;
+        errEmail.classList.remove("hidden");
+        valid = false;
+      } else if (!emailRegex.test(emailEl.value.trim())) {
+        errEmail.textContent = dict.err_email;
+        errEmail.classList.remove("hidden");
+        valid = false;
+      }
+      if (!subjectEl.value.trim()) {
+        errSubject.textContent = dict.err_required;
+        errSubject.classList.remove("hidden");
+        valid = false;
+      }
+      if (!messageEl.value.trim()) {
+        errMessage.textContent = dict.err_required;
+        errMessage.classList.remove("hidden");
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      const name = nameEl.value.trim();
+      const email = emailEl.value.trim();
+      const subject = subjectEl.value.trim();
+      const message = messageEl.value.trim();
+
+      document.getElementById("sum-name").textContent = name;
+      document.getElementById("sum-email").textContent = email;
+      document.getElementById("sum-subject").textContent = subject;
+      document.getElementById("sum-message").textContent = message;
+      document.getElementById("summary-mailto-link").href = buildMailtoHref(name, email, subject, message);
+
+      document.getElementById("contact-summary").classList.remove("hidden");
+    }
+
+    function resetContactForm() {
+      document.getElementById("contact-form").reset();
+      document.getElementById("contact-summary").classList.add("hidden");
+    }
+  </script>
+</body>
+</html>
