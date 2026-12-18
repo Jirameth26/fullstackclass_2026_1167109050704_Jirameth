@@ -1,6 +1,6 @@
 # Personal CV Website — Fullstack Class 2026
 
-เว็บเรซูเม่ (CV) 1 หน้าแบบ Single-file HTML สำหรับส่งงานวิชา Fullstack ครับ
+เว็บเรซูเม่ (CV) 1 หน้าแบบ Single-file HTML สำหรับส่งงานวิชา Fullstack
 
 - **ชื่อ-นามสกุล:** จิรเมธ จุ้ยกำจร (Jirameth Juikumjorn)
 - **รหัสนักศึกษา:** 1167109050704
@@ -10,7 +10,7 @@
 
 ## 🌐 ลิงก์เปิดดูหน้าเว็บ (Live Demo)
 
-สามารถคลิกเปิดดูหน้าเว็บได้เลยที่นี่ครับ:
+สามารถคลิกเปิดดูหน้าเว็บได้เลยที่นี่:
 - **หน้าเว็บหลัก:** https://jirameth26.github.io/fullstackclass_2026_1167109050704_Jirameth/
 - **เปิดไฟล์ `01.html` โดยตรง:** https://jirameth26.github.io/fullstackclass_2026_1167109050704_Jirameth/01.html
 
