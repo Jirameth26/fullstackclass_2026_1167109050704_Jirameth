@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JiramethShop — Product Management &amp; Cart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            font-family: 'Inter', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
+            transition: background 0.35s ease;
+        }
+
+        .product-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12) !important;
+        }
+
+        .product-img-wrap {
+            height: 190px;
+            overflow: hidden;
+            position: relative;
+            background-color: var(--bs-secondary-bg);
+        }
+
+        .product-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .product-badges {
+            position: absolute;
+            top: 0.65rem;
+            left: 0.65rem;
+            right: 0.65rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none;
+        }
+
+        .preview-box {
+            width: 100%;
+            height: 110px;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            border: 1px dashed var(--bs-border-color);
+            background-color: var(--bs-secondary-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ==========================================================
+           APPLE LIQUID GLASS THEME — BUYER VIEW ONLY
+           ========================================================== */
+        body.buyer-mode {
+            background:
+                radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.22) 0%, transparent 42%),
+                radial-gradient(circle at 86% 20%, rgba(167, 139, 250, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 50% 88%, rgba(96, 165, 250, 0.16) 0%, transparent 50%),
+                #eef2f9 !important;
+            background-attachment: fixed !important;
+        }
+
+        [data-bs-theme="dark"] body.buyer-mode {
+            background:
+                radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 42%),
+                radial-gradient(circle at 85% 22%, rgba(139, 92, 246, 0.18) 0%, transparent 46%),
+                radial-gradient(circle at 50% 90%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+                #0b1120 !important;
+            background-attachment: fixed !important;
+        }
+
+        /* Frosted Glass Navbar in Buyer Mode */
+        body.buyer-mode .navbar {
+            background: rgba(255, 255, 255, 0.62) !important;
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.65) !important;
+        }
+
+        [data-bs-theme="dark"] body.buyer-mode .navbar {
+            background: rgba(15, 23, 42, 0.62) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+        }
+
+        /* Glass Search & Filter Bar in Buyer Mode */
+        body.buyer-mode #filterBar {
+            background: rgba(255, 255, 255, 0.54) !important;
+            backdrop-filter: blur(20px) saturate(170%);
+            -webkit-backdrop-filter: blur(20px) saturate(170%);
+            border: 1px solid rgba(255, 255, 255, 0.72) !important;
+            border-radius: 1.25rem !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+        }
+
+        [data-bs-theme="dark"] body.buyer-mode #filterBar {
+            background: rgba(30, 41, 59, 0.5) !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+        }
+
+        /* Remove outer box around products in Buyer Mode so Liquid Glass cards float freely */
+        body.buyer-mode #productsWrapper {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0.25rem 0 !important;
+        }
+
+        /* Liquid Glass Product Card */
+        body.buyer-mode .product-card {
+            position: relative;
+            border-radius: 1.5rem !important;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.38) 100%) !important;
+            backdrop-filter: blur(24px) saturate(185%);
+            -webkit-backdrop-filter: blur(24px) saturate(185%);
+            border: 1px solid rgba(255, 255, 255, 0.75) !important;
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.92),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.35),
+                0 12px 32px rgba(15, 23, 42, 0.08) !important;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+        }
+
+        [data-bs-theme="dark"] body.buyer-mode .product-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.62) 0%, rgba(15, 23, 42, 0.42) 100%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.16) !important;
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.22),
+                inset 0 -1px 1px rgba(255, 255, 255, 0.05),
+                0 14px 36px rgba(0, 0, 0, 0.38) !important;
+        }
+
+        /* Specular glass sheen across top of card */
+        body.buyer-mode .product-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 42%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        [data-bs-theme="dark"] body.buyer-mode .product-card::before {
+            background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 40%);
+        }
+
+        body.buyer-mode .product-card:hover {
+            transform: translateY(-6px) scale(1.01);
+            border-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.98),
+                0 22px 44px rgba(15, 23, 42, 0.14) !important;
+        }
+
+        [data-bs-theme="dark"] body.buyer-mode .product-card:hover {
+            border-color: rgba(255, 255, 255, 0.3) !important;
+            box-shadow:
+                inset 0 1px 1px rgba(255, 255, 255, 0.3),
+                0 22px 48px rgba(0, 0, 0, 0.5) !important;
+        }
+
+        /* Inset rounded image frame + smooth zoom on hover */
+        body.buyer-mode .product-img-wrap {
+            height: 210px;
+            margin: 0.65rem 0.65rem 0;
+            border-radius: 1.1rem;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+        }
+
+        body.buyer-mode .product-card:hover .product-img-wrap img {
+            transform: scale(1.06);
+        }
+
+        /* Frosted Glass Category Badges in Buyer Mode */
+        body.buyer-mode .product-badges .badge {
+            background: rgba(255, 255, 255, 0.72) !important;
+            color: #0f172a !important;
+            backdrop-filter: blur(12px) saturate(160%);
+            -webkit-backdrop-filter: blur(12px) saturate(160%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 9999px;
+            padding: 0.38rem 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        [data-bs-theme="dark"] body.buyer-mode .product-badges .badge {
+            background: rgba(15, 23, 42, 0.65) !important;
+            color: #f8fafc !important;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Card body spacing & uniform 2-line description clamp */
+        body.buyer-mode .product-card .card-body {
+            padding: 1.1rem 1.2rem 1.2rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        body.buyer-mode .product-card .card-title {
+            font-weight: 700;
+            letter-spacing: -0.015em;
+        }
+
+        body.buyer-mode .product-desc {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 2.6rem;
+        }
+
+        /* Liquid Pill Add-to-Cart Button in Buyer Mode */
+        body.buyer-mode .btn-buy-cart {
+            border-radius: 9999px !important;
+            padding: 0.55rem 1rem !important;
+            font-weight: 600 !important;
+            background: rgba(15, 23, 42, 0.88) !important;
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            color: #ffffff !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 6px 16px rgba(15, 23, 42, 0.16);
+            transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        body.buyer-mode .btn-buy-cart:hover {
+            background: rgba(30, 64, 175, 0.95) !important;
+            transform: translateY(-1px);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px rgba(30, 64, 175, 0.3);
+        }
+
+        [data-bs-theme="dark"] body.buyer-mode .btn-buy-cart {
+            background: rgba(255, 255, 255, 0.9) !important;
+            color: #0f172a !important;
+            border: 1px solid rgba(255, 255, 255, 0.5) !important;
+        }
+
+        [data-bs-theme="dark"] body.buyer-mode .btn-buy-cart:hover {
+            background: #ffffff !important;
+            box-shadow: 0 8px 22px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Clickable Product Card */
+        .product-card {
+            cursor: pointer;
+        }
+
+        /* Slow-Moving Liquid Orbs Background (Buyer View Only) */
+        #liquidOrbs {
+            display: none;
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body.buyer-mode #liquidOrbs {
+            display: block;
+        }
+
+        body.buyer-mode>.navbar,
+        body.buyer-mode>.container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .liquid-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(72px);
+            opacity: 0.55;
+            will-change: transform;
+        }
+
+        .liquid-orb.orb-1 {
+            width: 420px;
+            height: 420px;
+            top: -80px;
+            left: -60px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.72), rgba(59, 130, 246, 0.15) 70%);
+            animation: floatOrb1 22s ease-in-out infinite alternate;
+        }
+
+        .liquid-orb.orb-2 {
+            width: 460px;
+            height: 460px;
+            top: 20%;
+            right: -100px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.7), rgba(236, 72, 153, 0.14) 70%);
+            animation: floatOrb2 26s ease-in-out infinite alternate;
+        }
+
+        .liquid-orb.orb-3 {
+            width: 380px;
+            height: 380px;
+            bottom: -90px;
+            left: 32%;
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.65), rgba(45, 212, 191, 0.16) 70%);
+            animation: floatOrb3 24s ease-in-out infinite alternate;
+        }
+
+        [data-bs-theme="dark"] .liquid-orb {
+            opacity: 0.36;
+        }
+
+        @keyframes floatOrb1 {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(110px, 70px) scale(1.12);
+            }
+
+            100% {
+                transform: translate(45px, 140px) scale(0.96);
+            }
+        }
+
+        @keyframes floatOrb2 {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(-120px, 85px) scale(0.92);
+            }
+
+            100% {
+                transform: translate(-65px, -70px) scale(1.1);
+            }
+        }
+
+        @keyframes floatOrb3 {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate(90px, -95px) scale(1.08);
+            }
+
+            100% {
+                transform: translate(-80px, -45px) scale(0.95);
+            }
+        }
+
+        /* Liquid Glass Cart Offcanvas & All Modals (Buyer View Only) */
+        body.buyer-mode #cartOffcanvas {
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%) !important;
+            backdrop-filter: blur(28px) saturate(185%);
+            -webkit-backdrop-filter: blur(28px) saturate(185%);
+            border-left: 1px solid rgba(255, 255, 255, 0.85) !important;
+            box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.9), -16px 0 44px rgba(15, 23, 42, 0.14);
+        }
+
+        [data-bs-theme="dark"] body.buyer-mode #cartOffcanvas {
+            background: linear-gradient(160deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.68) 100%) !important;
+            border-left: 1px solid rgba(255, 255, 255, 0.16) !important;
+            box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.18), -18px 0 48px rgba(0, 0, 0, 0.55);
+        }
+
+        body.buyer-mode #cartOffcanvas .list-group-item {
+            background: rgba(255, 255, 255, 0.55);
+            border-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        [data-bs-theme="dark"] body.buyer-mode #cartOffcanvas .list-group-item {
+            background: rgba(30, 41, 59, 0.5);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        body.buyer-mode #productDetailModal .modal-content,
+        body.buyer-mode #checkoutModal .modal-content,
+        body.buyer-mode #orderHistoryModal .modal-content {
+            border-radius: 1.5rem;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.62) 100%);
+            backdrop-filter: blur(28px) saturate(185%);
+            -webkit-backdrop-filter: blur(28px) saturate(185%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 24px 60px rgba(15, 23, 42, 0.22);
+            overflow: hidden;
+        }
+
+        [data-bs-theme="dark"] body.buyer-mode #productDetailModal .modal-content,
+        [data-bs-theme="dark"] body.buyer-mode #checkoutModal .modal-content,
+        [data-bs-theme="dark"] body.buyer-mode #orderHistoryModal .modal-content {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.84) 0%, rgba(15, 23, 42, 0.72) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), 0 24px 64px rgba(0, 0, 0, 0.6);
+        }
+
+        body.buyer-mode #orderHistoryModal .card {
+            background: rgba(255, 255, 255, 0.55);
+            border-color: rgba(255, 255, 255, 0.75);
+            border-radius: 1rem;
+        }
+
+        [data-bs-theme="dark"] body.buyer-mode #orderHistoryModal .card {
+            background: rgba(30, 41, 59, 0.52);
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+
+        .detail-modal-img-wrap {
+            width: 100%;
+            max-height: 320px;
+            overflow: hidden;
+            border-radius: 1rem;
+            background-color: var(--bs-secondary-bg);
+        }
+
+        .detail-modal-img-wrap img {
+            width: 100%;
+            height: 100%;
+            max-height: 320px;
+            object-fit: cover;
+        }
+    </style>
+    <script>
+        const STORAGE_KEYS = {
+            products: 'jiramethshop_products',
+            cart: 'jiramethshop_cart',
+            orders: 'jiramethshop_orders',
+            theme: 'jiramethshop_theme'
+        };
+
+        const FALLBACK_IMAGE = 'https://placehold.co/400x260?text=No+Image';
+
+        var products = [];
+        var cart = [];
+        var orders = [];
+        var nextProductId = 1;
+        var editingProductId = null;
+        var viewMode = 'seller'; // 'seller' or 'buyer'
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatPrice(amount) {
+            return Number(amount).toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function showToast(message) {
+            document.getElementById('toast-message').textContent = message;
+            var toastEl = document.getElementById('toast-container');
+            var toast = bootstrap.Toast.getOrCreateInstance(toastEl);
+            toast.show();
+        }
+
+        // LocalStorage Persistence
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+                localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
+                localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+            } catch (e) { }
+        }
+
+        function loadState() {
+            try {
+                const savedProducts = localStorage.getItem(STORAGE_KEYS.products);
+                const savedCart = localStorage.getItem(STORAGE_KEYS.cart);
+                const savedOrders = localStorage.getItem(STORAGE_KEYS.orders);
+
+                products = savedProducts ? JSON.parse(savedProducts) : [];
+                cart = savedCart ? JSON.parse(savedCart) : [];
+                orders = savedOrders ? JSON.parse(savedOrders) : [];
+            } catch (e) {
+                products = [];
+                cart = [];
+                orders = [];
+            }
+
+            const maxId = products.reduce((max, p) => Math.max(max, p.id || 0), 0);
+            nextProductId = maxId + 1;
+        }
+
+        // Theme Toggle (Bootstrap 5.3 Dark/Light Mode)
+        function applyTheme(theme) {
+            document.documentElement.setAttribute('data-bs-theme', theme);
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.className = theme === 'dark' ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars-fill';
+            }
+            try { localStorage.setItem(STORAGE_KEYS.theme, theme); } catch (e) { }
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-bs-theme') || 'light';
+            applyTheme(current === 'dark' ? 'light' : 'dark');
+        }
+
+        // Buyer / Seller View Switcher
+        function setViewMode(mode) {
+            viewMode = mode;
+            document.body.classList.toggle('buyer-mode', viewMode === 'buyer');
+
+            const sellerSection = document.getElementById('sellerTools');
+            const btnBuyer = document.getElementById('btnBuyerMode');
+            const btnSeller = document.getElementById('btnSellerMode');
+
+            if (viewMode === 'buyer') {
+                sellerSection.classList.add('d-none');
+                btnBuyer.className = 'btn btn-sm btn-primary';
+                btnSeller.className = 'btn btn-sm btn-outline-secondary';
+            } else {
+                sellerSection.classList.remove('d-none');
+                btnSeller.className = 'btn btn-sm btn-primary';
+                btnBuyer.className = 'btn btn-sm btn-outline-secondary';
+            }
+            displayProducts();
+        }
+
+        function getCategoryBadge(category) {
+            const map = {
+                electronics: { label: 'Electronics', cls: 'bg-primary' },
+                clothing: { label: 'Clothing', cls: 'bg-warning text-dark' },
+                books: { label: 'Books', cls: 'bg-info text-dark' }
+            };
+            const item = map[category] || { label: 'Uncategorized', cls: 'bg-secondary' };
+            return `<span class="badge ${item.cls} shadow-sm">${item.label}</span>`;
+        }
+
+        // Live Image Preview in Form
+        function updateImagePreview() {
+            const url = document.getElementById('productImage').value.trim();
+            const img = document.getElementById('imagePreview');
+            img.src = url || FALLBACK_IMAGE;
+        }
+
+        function resetForm() {
+            document.getElementById('productName').value = '';
+            document.getElementById('productDescription').value = '';
+            document.getElementById('productCategory').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productStock').value = '10';
+            document.getElementById('productImage').value = '';
+            document.getElementById('active').checked = true;
+            updateImagePreview();
+
+            editingProductId = null;
+            document.getElementById('formTitle').textContent = 'Add New Product';
+            document.getElementById('submitBtn').textContent = 'Submit';
+            document.getElementById('cancelEditBtn').classList.add('d-none');
+        }
+
+        function submitForm() {
+            const productName = document.getElementById('productName').value.trim();
+            const productDescription = document.getElementById('productDescription').value.trim();
+            const productCategory = document.getElementById('productCategory').value;
+            const productPriceRaw = document.getElementById('productPrice').value;
+            const productPrice = parseFloat(productPriceRaw);
+            const productStockRaw = document.getElementById('productStock').value;
+            const productStock = parseInt(productStockRaw, 10);
+            const productImage = document.getElementById('productImage').value.trim();
+            const isActive = document.getElementById('active').checked;
+
+            if (
+                !productName ||
+                productPriceRaw === '' || isNaN(productPrice) || productPrice < 0 ||
+                productStockRaw === '' || isNaN(productStock) || productStock < 0
+            ) {
+                showToast('Please enter product name, valid price, and stock (0 or more).');
+                return;
+            }
+
+            if (editingProductId !== null) {
+                const target = products.find((p) => p.id === editingProductId);
+                if (target) {
+                    target.name = productName;
+                    target.description = productDescription;
+                    target.category = productCategory;
+                    target.price = productPrice;
+                    target.stock = productStock;
+                    target.imageUrl = productImage;
+                    target.active = isActive;
+
+                    if (!isActive || productStock <= 0) {
+                        cart = cart.filter((item) => item.id !== editingProductId);
+                    } else {
+                        const cartItem = cart.find((item) => item.id === editingProductId);
+                        if (cartItem) {
+                            cartItem.name = productName;
+                            cartItem.price = productPrice;
+                            if (cartItem.qty > productStock) {
+                                cartItem.qty = productStock;
+                            }
+                        }
+                    }
+                    showToast('Product updated successfully.');
+                }
+            } else {
+                products.push({
+                    id: nextProductId++,
+                    name: productName,
+                    description: productDescription,
+                    category: productCategory,
+                    price: productPrice,
+                    stock: productStock,
+                    imageUrl: productImage,
+                    active: isActive
+                });
+                showToast('Product added successfully.');
+            }
+
+            resetForm();
+            saveState();
+            displayProducts();
+            displayCart();
+        }
+
+        function editProduct(productId) {
+            const product = products.find((p) => p.id === productId);
+            if (!product) return;
+
+            if (viewMode !== 'seller') {
+                setViewMode('seller');
+            }
+
+            editingProductId = product.id;
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productDescription').value = product.description;
+            document.getElementById('productCategory').value = product.category;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productStock').value = product.stock;
+            document.getElementById('productImage').value = product.imageUrl || '';
+            document.getElementById('active').checked = product.active;
+            updateImagePreview();
+
+            document.getElementById('formTitle').textContent = 'Edit Product';
+            document.getElementById('submitBtn').textContent = 'Update Product';
+            document.getElementById('cancelEditBtn').classList.remove('d-none');
+
+            const formEl = document.getElementById('productForm');
+            bootstrap.Collapse.getOrCreateInstance(formEl, { toggle: false }).show();
+            formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function deleteProduct(productId) {
+            products = products.filter((p) => p.id !== productId);
+            cart = cart.filter((item) => item.id !== productId);
+
+            if (editingProductId === productId) {
+                resetForm();
+            }
+
+            saveState();
+            displayProducts();
+            displayCart();
+            showToast('Product deleted.');
+        }
+
+        function displayProducts() {
+            const productList = document.getElementById('productList');
+            productList.innerHTML = '';
+
+            const searchQuery = document.getElementById('keyword').value.toLowerCase().trim();
+            const selectedCategory = document.getElementById('categoryFilter').value;
+            const sortBy = document.getElementById('sortFilter').value;
+
+            let filteredProducts = products.filter((product) => {
+                if (viewMode === 'buyer' && !product.active) return false;
+
+                const matchesSearch =
+                    product.name.toLowerCase().includes(searchQuery) ||
+                    product.description.toLowerCase().includes(searchQuery) ||
+                    product.category.toLowerCase().includes(searchQuery);
+
+                const matchesCategory =
+                    !selectedCategory || product.category === selectedCategory;
+
+                return matchesSearch && matchesCategory;
+            });
+
+            if (sortBy === 'price-asc') {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-desc') {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'name-asc') {
+                filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            document.getElementById('productResultCount').textContent = `${filteredProducts.length} item(s)`;
+
+            if (filteredProducts.length === 0) {
+                const emptyText = viewMode === 'buyer'
+                    ? 'No active products match your filter.'
+                    : 'No products yet. Click "Add / Manage Product" to add one.';
+                productList.innerHTML = `<div class="col-12 text-muted text-center py-5"><i class="bi bi-box-seam fs-2 d-block mb-2"></i>${emptyText}</div>`;
+                return;
+            }
+
+            filteredProducts.forEach((product) => {
+                const imgSrc = product.imageUrl ? escapeHtml(product.imageUrl) : FALLBACK_IMAGE;
+                const isOutOfStock = product.stock <= 0;
+                const canBuy = product.active && !isOutOfStock;
+
+                const statusBadge = viewMode === 'seller'
+                    ? (product.active
+                        ? '<span class="badge bg-success shadow-sm">Active</span>'
+                        : '<span class="badge bg-secondary shadow-sm">Inactive</span>')
+                    : (isOutOfStock ? '<span class="badge bg-danger shadow-sm">Out of Stock</span>' : '');
+
+                const stockLabel = isOutOfStock
+                    ? '<span class="badge bg-danger-subtle text-danger-emphasis">Out of Stock</span>'
+                    : `<span class="badge bg-secondary-subtle text-body-secondary">Stock: ${product.stock}</span>`;
+
+                let addCartBtn = '';
+                if (!product.active) {
+                    addCartBtn = `<button type="button" class="btn btn-sm btn-secondary w-100 rounded-pill" disabled>
+                                      <i class="bi bi-slash-circle me-1"></i>Unavailable (Inactive)
+                                  </button>`;
+                } else if (isOutOfStock) {
+                    addCartBtn = `<button type="button" class="btn btn-sm btn-outline-danger w-100 rounded-pill" disabled>
+                                      <i class="bi bi-x-circle me-1"></i>Out of Stock
+                                  </button>`;
+                } else {
+                    addCartBtn = `<button type="button" class="btn btn-sm btn-success btn-buy-cart w-100" onclick="addToCart(${product.id})">
+                                      <i class="bi bi-cart-plus me-1"></i>Add to Cart
+                                  </button>`;
+                }
+
+                const sellerActions = viewMode === 'seller'
+                    ? `<div class="d-flex gap-2 mt-2">
+                           <button type="button" class="btn btn-sm btn-outline-warning flex-fill" onclick="editProduct(${product.id})">
+                               <i class="bi bi-pencil me-1"></i>Edit
+                           </button>
+                           <button type="button" class="btn btn-sm btn-outline-danger flex-fill" onclick="deleteProduct(${product.id})">
+                               <i class="bi bi-trash me-1"></i>Delete
+                           </button>
+                       </div>`
+                    : '';
+
+                const productItem = document.createElement('div');
+                productItem.className = 'col-12 col-sm-6 col-lg-4';
+                productItem.innerHTML = `
+                    <div class="card product-card shadow-sm h-100 border ${canBuy ? '' : 'opacity-75'}" onclick="handleCardClick(event, ${product.id})">
+                        <div class="product-img-wrap">
+                            <img src="${imgSrc}"
+                                 onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+                                 alt="${escapeHtml(product.name)}">
+                            <div class="product-badges">
+                                ${getCategoryBadge(product.category)}
+                                ${statusBadge}
+                            </div>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title mb-1 text-truncate" title="${escapeHtml(product.name)}">${escapeHtml(product.name)}</h5>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="text-primary fw-bold fs-5">฿${formatPrice(product.price)}</span>
+                                ${stockLabel}
+                            </div>
+                            <p class="card-text product-desc small text-body-secondary mb-3 flex-grow-1">${escapeHtml(product.description || 'No description provided.')}</p>
+                            <div>
+                                ${addCartBtn}
+                                ${sellerActions}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                productList.appendChild(productItem);
+            });
+        }
+
+        function addToCart(productId) {
+            const product = products.find((p) => p.id === productId);
+            if (!product || !product.active) {
+                showToast('This product is inactive and cannot be added to cart.');
+                return;
+            }
+            if (product.stock <= 0) {
+                showToast('This product is out of stock.');
+                return;
+            }
+
+            const existingItem = cart.find((item) => item.id === productId);
+            if (existingItem) {
+                if (existingItem.qty >= product.stock) {
+                    showToast(`Only ${product.stock} item(s) left in stock.`);
+                    return;
+                }
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    qty: 1
+                });
+            }
+
+            saveState();
+            displayCart();
+            showToast(`Added "${product.name}" to cart.`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = cart.find((i) => i.id === productId);
+            if (!item) return;
+
+            if (delta > 0) {
+                const product = products.find((p) => p.id === productId);
+                if (product && item.qty >= product.stock) {
+                    showToast(`Maximum available stock is ${product.stock}.`);
+                    return;
+                }
+            }
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter((i) => i.id !== productId);
+            }
+            saveState();
+            displayCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter((i) => i.id !== productId);
+            saveState();
+            displayCart();
+        }
+
+        function clearCart() {
+            cart = [];
+            saveState();
+            displayCart();
+        }
+
+        function displayCart() {
+            const cartList = document.getElementById('cartList');
+            const navCartCount = document.getElementById('navCartCount');
+            const cartCount = document.getElementById('cartCount');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            let totalQty = 0;
+            let totalPrice = 0;
+
+            cart.forEach((item) => {
+                totalQty += item.qty;
+                totalPrice += item.price * item.qty;
+            });
+
+            navCartCount.textContent = totalQty;
+            cartCount.textContent = totalQty;
+            cartTotal.textContent = '฿' + formatPrice(totalPrice);
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                cartList.innerHTML = '<div class="text-muted text-center py-4"><i class="bi bi-cart-x fs-2 d-block mb-2"></i>Your cart is empty.</div>';
+                return;
+            }
+
+            cartList.innerHTML = '';
+            cart.forEach((item) => {
+                const subtotal = item.price * item.qty;
+                const row = document.createElement('div');
+                row.className = 'list-group-item d-flex justify-content-between align-items-center gap-2';
+                row.innerHTML = `
+                    <div class="flex-grow-1 overflow-hidden" style="min-width: 0;">
+                        <div class="fw-semibold text-truncate" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
+                        <small class="text-body-secondary">฿${formatPrice(item.price)} × ${item.qty} = <strong>฿${formatPrice(subtotal)}</strong></small>
+                    </div>
+                    <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                        <button type="button" class="btn btn-sm btn-outline-secondary px-2" onclick="updateCartQty(${item.id}, -1)">-</button>
+                        <span class="px-1 fw-semibold">${item.qty}</span>
+                        <button type="button" class="btn btn-sm btn-outline-secondary px-2" onclick="updateCartQty(${item.id}, 1)">+</button>
+                        <button type="button" class="btn btn-sm btn-outline-danger ms-1" onclick="removeFromCart(${item.id})">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </div>
+                `;
+                cartList.appendChild(row);
+            });
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) return;
+
+            const offcanvasEl = document.getElementById('cartOffcanvas');
+            const offcanvasInst = bootstrap.Offcanvas.getInstance(offcanvasEl);
+            if (offcanvasInst) offcanvasInst.hide();
+
+            const summaryBody = document.getElementById('checkoutSummaryBody');
+            const summaryTotal = document.getElementById('checkoutTotal');
+            const summaryQty = document.getElementById('checkoutQty');
+
+            let totalQty = 0;
+            let totalPrice = 0;
+            summaryBody.innerHTML = '';
+
+            cart.forEach((item) => {
+                const subtotal = item.price * item.qty;
+                totalQty += item.qty;
+                totalPrice += subtotal;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${escapeHtml(item.name)}</td>
+                    <td class="text-center">${item.qty}</td>
+                    <td class="text-end">฿${formatPrice(item.price)}</td>
+                    <td class="text-end fw-semibold">฿${formatPrice(subtotal)}</td>
+                `;
+                summaryBody.appendChild(tr);
+            });
+
+            summaryQty.textContent = totalQty;
+            summaryTotal.textContent = '฿' + formatPrice(totalPrice);
+
+            const modalEl = document.getElementById('checkoutModal');
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+
+        function confirmCheckout() {
+            for (const item of cart) {
+                const product = products.find((p) => p.id === item.id);
+                if (!product || !product.active || product.stock < item.qty) {
+                    showToast(`Insufficient stock for "${item.name}". Please review your cart.`);
+                    return;
+                }
+            }
+
+            let totalQty = 0;
+            let totalPrice = 0;
+            cart.forEach((item) => {
+                const product = products.find((p) => p.id === item.id);
+                if (product) {
+                    product.stock -= item.qty;
+                }
+                totalQty += item.qty;
+                totalPrice += item.price * item.qty;
+            });
+
+            const orderNumber = 'ORD-' + String(orders.length + 1).padStart(4, '0');
+            orders.unshift({
+                orderId: orderNumber,
+                date: new Date().toLocaleString(),
+                items: JSON.parse(JSON.stringify(cart)),
+                totalQty: totalQty,
+                totalPrice: totalPrice
+            });
+
+            cart = [];
+            saveState();
+
+            const modalEl = document.getElementById('checkoutModal');
+            bootstrap.Modal.getOrCreateInstance(modalEl).hide();
+
+            displayProducts();
+            displayCart();
+            displayOrderHistory();
+            showToast(`Order ${orderNumber} confirmed! Stock updated.`);
+        }
+
+        // Order History
+        function displayOrderHistory() {
+            const orderCount = document.getElementById('orderCount');
+            const container = document.getElementById('orderHistoryBody');
+
+            orderCount.textContent = orders.length;
+
+            if (orders.length === 0) {
+                container.innerHTML = '<div class="text-muted text-center py-4"><i class="bi bi-receipt-cutoff fs-2 d-block mb-2"></i>No order history yet.</div>';
+                return;
+            }
+
+            container.innerHTML = '';
+            orders.forEach((order) => {
+                const itemsHtml = order.items.map((item) => `
+                    <li class="d-flex justify-content-between small py-1 border-bottom">
+                        <span>${escapeHtml(item.name)} × ${item.qty}</span>
+                        <span>฿${formatPrice(item.price * item.qty)}</span>
+                    </li>
+                `).join('');
+
+                const card = document.createElement('div');
+                card.className = 'card mb-3 shadow-sm';
+                card.innerHTML = `
+                    <div class="card-header d-flex justify-content-between align-items-center py-2">
+                        <strong class="text-primary">${escapeHtml(order.orderId)}</strong>
+                        <small class="text-body-secondary">${escapeHtml(order.date)}</small>
+                    </div>
+                    <div class="card-body py-2">
+                        <ul class="list-unstyled mb-2">${itemsHtml}</ul>
+                        <div class="d-flex justify-content-between align-items-center fw-bold">
+                            <span class="small text-body-secondary">${order.totalQty} item(s)</span>
+                            <span class="text-success">Total: ฿${formatPrice(order.totalPrice)}</span>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function clearOrderHistory() {
+            orders = [];
+            saveState();
+            displayOrderHistory();
+            showToast('Order history cleared.');
+        }
+
+        // Product Detail Pop-up Modal
+        function handleCardClick(event, productId) {
+            if (event.target.closest('button')) return;
+            openProductDetailModal(productId);
+        }
+
+        function openProductDetailModal(productId) {
+            const product = products.find((p) => p.id === productId);
+            if (!product) return;
+
+            const imgSrc = product.imageUrl ? product.imageUrl : FALLBACK_IMAGE;
+            const isOutOfStock = product.stock <= 0;
+
+            const detailImg = document.getElementById('detailProductImg');
+            detailImg.src = imgSrc;
+            detailImg.alt = product.name;
+
+            document.getElementById('detailProductTitle').textContent = product.name;
+            document.getElementById('detailProductPrice').textContent = '฿' + formatPrice(product.price);
+            document.getElementById('detailProductDesc').textContent = product.description || 'No description provided.';
+
+            const badgesEl = document.getElementById('detailProductBadges');
+            const statusBadge = product.active
+                ? '<span class="badge bg-success">Active</span>'
+                : '<span class="badge bg-secondary">Inactive</span>';
+            const stockBadge = isOutOfStock
+                ? '<span class="badge bg-danger">Out of Stock</span>'
+                : `<span class="badge bg-secondary-subtle text-body-secondary">Stock: ${product.stock}</span>`;
+            badgesEl.innerHTML = `${getCategoryBadge(product.category)} ${viewMode === 'seller' ? statusBadge : ''} ${stockBadge}`;
+
+            const detailCartBtn = document.getElementById('detailAddCartBtn');
+            if (!product.active) {
+                detailCartBtn.disabled = true;
+                detailCartBtn.className = 'btn btn-secondary rounded-pill px-4';
+                detailCartBtn.innerHTML = '<i class="bi bi-slash-circle me-1"></i>Unavailable (Inactive)';
+                detailCartBtn.onclick = null;
+            } else if (isOutOfStock) {
+                detailCartBtn.disabled = true;
+                detailCartBtn.className = 'btn btn-outline-danger rounded-pill px-4';
+                detailCartBtn.innerHTML = '<i class="bi bi-x-circle me-1"></i>Out of Stock';
+                detailCartBtn.onclick = null;
+            } else {
+                detailCartBtn.disabled = false;
+                detailCartBtn.className = 'btn btn-success btn-buy-cart rounded-pill px-4';
+                detailCartBtn.innerHTML = '<i class="bi bi-cart-plus me-1"></i>Add to Cart';
+                detailCartBtn.onclick = () => addToCart(product.id);
+            }
+
+            const modalEl = document.getElementById('productDetailModal');
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            let savedTheme = 'light';
+            try { savedTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'light'; } catch (e) { }
+            applyTheme(savedTheme);
+            loadState();
+            updateImagePreview();
+            setViewMode('seller');
+            displayCart();
+            displayOrderHistory();
+        });
+    </script>
+</head>
+
+<body class="bg-body-tertiary min-vh-100">
+    <!-- Slow-Moving Liquid Orbs (Buyer View Only) -->
+    <div id="liquidOrbs" aria-hidden="true">
+        <span class="liquid-orb orb-1"></span>
+        <span class="liquid-orb orb-2"></span>
+        <span class="liquid-orb orb-3"></span>
+    </div>
+
+    <!-- Sticky Top Navbar -->
+    <nav class="navbar bg-body border-bottom sticky-top shadow-sm">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="navbar-brand fw-bold mb-0 d-flex align-items-center gap-2">
+                <i class="bi bi-shop text-primary"></i>JiramethShop
+            </span>
+
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                <!-- Buyer / Seller Mode Switcher -->
+                <div class="btn-group" role="group" aria-label="View Mode">
+                    <button type="button" id="btnSellerMode" class="btn btn-sm btn-primary"
+                        onclick="setViewMode('seller')">
+                        <i class="bi bi-sliders me-1"></i>Seller View
+                    </button>
+                    <button type="button" id="btnBuyerMode" class="btn btn-sm btn-outline-secondary"
+                        onclick="setViewMode('buyer')">
+                        <i class="bi bi-bag me-1"></i>Buyer View
+                    </button>
+                </div>
+
+                <!-- Order History Trigger -->
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal"
+                    data-bs-target="#orderHistoryModal">
+                    <i class="bi bi-clock-history me-1"></i>Orders
+                    <span id="orderCount" class="badge bg-secondary ms-1">0</span>
+                </button>
+
+                <!-- Dark / Light Mode Toggle -->
+                <button type="button" class="btn btn-sm btn-outline-secondary" onclick="toggleTheme()"
+                    title="Toggle Dark/Light Mode">
+                    <i id="themeIcon" class="bi bi-moon-stars-fill"></i>
+                </button>
+
+                <!-- Cart Offcanvas Trigger -->
+                <button type="button" class="btn btn-sm btn-primary position-relative" data-bs-toggle="offcanvas"
+                    data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+                    <i class="bi bi-cart3 me-1"></i>Cart
+                    <span id="navCartCount" class="badge rounded-pill bg-danger ms-1">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <!-- Seller Tools: Collapsible Add/Edit Product Form -->
+        <div id="sellerTools" class="mb-3">
+            <button class="btn btn-primary" type="button" data-bs-toggle="collapse" data-bs-target="#productForm"
+                aria-expanded="false" aria-controls="productForm">
+                <i class="bi bi-plus-circle me-1"></i>Add / Manage Product
+            </button>
+
+            <form id="productForm" class="collapse mt-3 bg-body border rounded-3 p-3 shadow-sm">
+                <h6 id="formTitle" class="fw-bold mb-3">Add New Product</h6>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="mb-3">
+                            <label for="productName" class="form-label">Product Name:</label>
+                            <input type="text" name="productName" id="productName" required class="form-control"
+                                placeholder="e.g. Wireless Headphones">
+                        </div>
+                        <div class="mb-3">
+                            <label for="productDescription" class="form-label">Product Description:</label>
+                            <textarea name="productDescription" id="productDescription" class="form-control" rows="2"
+                                placeholder="Enter a brief description..."></textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Live Image Preview:</label>
+                        <div class="preview-box">
+                            <img id="imagePreview" src="https://placehold.co/400x260?text=No+Image"
+                                onerror="this.onerror=null;this.src='https://placehold.co/400x260?text=Invalid+Image';"
+                                alt="Preview">
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label for="productCategory" class="form-label">Category:</label>
+                        <select name="productCategory" id="productCategory" class="form-select">
+                            <option value="">Select a category</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="books">Books</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="productPrice" class="form-label">Price (THB):</label>
+                        <input type="number" name="productPrice" id="productPrice" min="0" step="0.01" required
+                            class="form-control" placeholder="0.00">
+                    </div>
+                    <div class="col-md-2 mb-3">
+                        <label for="productStock" class="form-label">Stock:</label>
+                        <input type="number" name="productStock" id="productStock" min="0" step="1" value="10" required
+                            class="form-control">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="productImage" class="form-label">Image URL:</label>
+                        <input type="url" name="productImage" id="productImage" class="form-control"
+                            placeholder="https://example.com/image.jpg" oninput="updateImagePreview()">
+                    </div>
+                </div>
+                <div class="mb-3 form-check">
+                    <input class="form-check-input" type="checkbox" name="active" id="active" checked>
+                    <label class="form-check-label" for="active">Active (available for purchase)</label>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" id="submitBtn" class="btn btn-primary" onclick="submitForm()">Submit</button>
+                    <button type="button" id="cancelEditBtn" class="btn btn-outline-secondary d-none"
+                        onclick="resetForm()">Cancel Edit</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Search, Category Filter & Sort -->
+        <div id="filterBar" class="bg-body border rounded-3 p-3 shadow-sm mb-3">
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="keyword" placeholder="Search products..."
+                            oninput="displayProducts()">
+                        <button class="btn btn-outline-secondary" type="button" onclick="displayProducts()">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select id="categoryFilter" class="form-select" onchange="displayProducts()">
+                        <option value="">All Categories</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="clothing">Clothing</option>
+                        <option value="books">Books</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select id="sortFilter" class="form-select" onchange="displayProducts()">
+                        <option value="default">Sort: Default</option>
+                        <option value="price-asc">Price: Low → High</option>
+                        <option value="price-desc">Price: High → Low</option>
+                        <option value="name-asc">Name: A → Z</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product List -->
+        <div id="productsWrapper" class="bg-body border rounded-3 p-3 shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0 fw-bold">Products</h5>
+                <span id="productResultCount" class="badge bg-secondary-subtle text-body-secondary">0 item(s)</span>
+            </div>
+            <div id="productList" class="row g-3"></div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Offcanvas (Right Drawer) -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">
+                <i class="bi bi-cart3 me-1"></i>Your Cart
+                <span id="cartCount" class="badge bg-primary ms-1">0</span>
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div class="d-flex justify-content-end mb-2">
+                <button type="button" class="btn btn-sm btn-outline-danger" onclick="clearCart()">
+                    <i class="bi bi-trash me-1"></i>Clear Cart
+                </button>
+            </div>
+            <div id="cartList" class="list-group flex-grow-1 overflow-auto mb-3"></div>
+            <div class="border-top pt-3 mt-auto">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fw-bold fs-5">Total:</span>
+                    <span id="cartTotal" class="fw-bold fs-5 text-success">฿0.00</span>
+                </div>
+                <button type="button" id="checkoutBtn" class="btn btn-primary w-100" onclick="openCheckoutModal()"
+                    disabled>
+                    <i class="bi bi-bag-check me-1"></i>Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Summary Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="checkoutModalLabel">
+                        <i class="bi bi-receipt me-1"></i>Order Summary
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th class="text-center">Qty</th>
+                                    <th class="text-end">Price</th>
+                                    <th class="text-end">Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="checkoutSummaryBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center border-top pt-3 mt-3">
+                        <span class="text-body-secondary">Total Items: <strong id="checkoutQty">0</strong></span>
+                        <span class="fs-5 fw-bold text-success">Total: <span id="checkoutTotal">฿0.00</span></span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success" onclick="confirmCheckout()">
+                        <i class="bi bi-check-circle me-1"></i>Confirm Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order History Modal -->
+    <div class="modal fade" id="orderHistoryModal" tabindex="-1" aria-labelledby="orderHistoryModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="orderHistoryModalLabel">
+                        <i class="bi bi-clock-history me-1"></i>Order History
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="orderHistoryBody"></div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="clearOrderHistory()">
+                        <i class="bi bi-trash me-1"></i>Clear History
+                    </button>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Pop-up Modal -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="detailProductTitle"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <div id="detailProductBadges" class="d-flex flex-wrap align-items-center gap-2"></div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body pt-3">
+                    <div class="detail-modal-img-wrap mb-3 shadow-sm">
+                        <img id="detailProductImg" src="https://placehold.co/400x260?text=No+Image"
+                            onerror="this.onerror=null;this.src='https://placehold.co/400x260?text=No+Image';"
+                            alt="Product">
+                    </div>
+                    <h4 id="detailProductTitle" class="fw-bold mb-1"></h4>
+                    <div id="detailProductPrice" class="text-primary fw-bold fs-4 mb-3"></div>
+                    <h6 class="text-uppercase small fw-bold text-body-secondary mb-1">Description</h6>
+                    <p id="detailProductDesc" class="text-body-secondary mb-0"
+                        style="white-space: pre-wrap; line-height: 1.65;"></p>
+                </div>
+                <div class="modal-footer border-0 pt-2">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4"
+                        data-bs-dismiss="modal">Close</button>
+                    <button type="button" id="detailAddCartBtn" class="btn btn-success btn-buy-cart rounded-pill px-4">
+                        <i class="bi bi-cart-plus me-1"></i>Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div class="toast" role="alert" id="toast-container">
+            <div class="toast-header">
+                <strong class="me-auto">JiramethShop</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body" id="toast-message">
+                Please enter all required fields.
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
