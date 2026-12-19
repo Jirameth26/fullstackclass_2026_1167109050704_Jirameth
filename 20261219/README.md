@@ -1,6 +1,6 @@
 # JiramethShop — Product Management & Cart
 
-เว็บแอปจัดการสินค้าและตะกร้าสินค้า (HTML5 + Bootstrap 5 + Vanilla JavaScript) สำหรับส่งงานวิชา Fullstack
+เว็บแอปจัดการสินค้าและตะกร้าสินค้า
 
 - **ชื่อ-นามสกุล:** จิรเมธ จุ้ยกำจร (Jirameth Juikumjorn)
 - **รหัสนักศึกษา:** 1167109050704
