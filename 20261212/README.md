@@ -11,8 +11,8 @@
 ## 🌐 ลิงก์เปิดดูหน้าเว็บ (Live Demo)
 
 สามารถคลิกเปิดดูหน้าเว็บได้เลยที่นี่:
-- **หน้าเว็บหลัก:** https://jirameth26.github.io/fullstackclass_2026_1167109050704_Jirameth/
-- **เปิดไฟล์ `01.html` โดยตรง:** https://jirameth26.github.io/fullstackclass_2026_1167109050704_Jirameth/01.html
+- **หน้าเว็บหลัก:** https://jirameth26.github.io/fullstackclass_2026_1167109050704_Jirameth/20261212/
+- **เปิดไฟล์ `01.html` โดยตรง:** https://jirameth26.github.io/fullstackclass_2026_1167109050704_Jirameth/20261212/01.html
 
 ---
 
