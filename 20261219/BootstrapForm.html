@@ -449,10 +449,44 @@
             products: 'jiramethshop_products',
             cart: 'jiramethshop_cart',
             orders: 'jiramethshop_orders',
-            theme: 'jiramethshop_theme'
+            theme: 'jiramethshop_theme',
+            seeded: 'jiramethshop_seeded_v1'
         };
 
         const FALLBACK_IMAGE = 'https://placehold.co/400x260?text=No+Image';
+
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 1,
+                name: 'Airpods Max 2',
+                description: "Apple's flagship wireless over-ear headphones, built around anodized aluminum ear cups, a knit-mesh canopy, and dual Apple H2 chips for Active Noise Cancellation, Personalized Spatial Audio, and USB-C lossless/low-latency listening.",
+                category: 'electronics',
+                price: 18990,
+                stock: 5,
+                imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRz_0_ZyqDPomxdh8dKl1tnC8rY2f-4xhmKmIDHgqUCow&s=10',
+                active: true
+            },
+            {
+                id: 2,
+                name: 'Minimal Cotton Oversized Tee',
+                description: 'Breathable 100% combed cotton t-shirt with a clean everyday fit.',
+                category: 'clothing',
+                price: 490,
+                stock: 12,
+                imageUrl: 'https://www.central.co.th/_next/image?url=https%3A%2F%2Fassets.central.co.th%2Ffile-assets%2FCDSPIM%2Fweb%2FImage%2FMJT5200%2FMUJI-MCIRWAFFLECREWNECKSSLVT-MJT52008764-1.webp&w=384&q=75',
+                active: true
+            },
+            {
+                id: 3,
+                name: 'The hunger games sunrise on the reaping',
+                description: 'A prequel set twenty-four years before the original trilogy that follows a young Haymitch Abernathy during the reaping of the 50th Hunger Games.',
+                category: 'books',
+                price: 400,
+                stock: 8,
+                imageUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Publication221/v4/b2/44/87/b244876f-b6e1-fc67-a11e-d36fb41d3948/9781546171478.jpg/1200x1200wz.jpg',
+                active: true
+            }
+        ];
 
         var products = [];
         var cart = [];
@@ -498,12 +532,21 @@
                 const savedProducts = localStorage.getItem(STORAGE_KEYS.products);
                 const savedCart = localStorage.getItem(STORAGE_KEYS.cart);
                 const savedOrders = localStorage.getItem(STORAGE_KEYS.orders);
+                const alreadySeeded = localStorage.getItem(STORAGE_KEYS.seeded);
 
-                products = savedProducts ? JSON.parse(savedProducts) : [];
+                const parsedProducts = savedProducts ? JSON.parse(savedProducts) : null;
+                if (!parsedProducts || (parsedProducts.length === 0 && !alreadySeeded)) {
+                    products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+                    localStorage.setItem(STORAGE_KEYS.seeded, '1');
+                    localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+                } else {
+                    products = parsedProducts;
+                }
+
                 cart = savedCart ? JSON.parse(savedCart) : [];
                 orders = savedOrders ? JSON.parse(savedOrders) : [];
             } catch (e) {
-                products = [];
+                products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
                 cart = [];
                 orders = [];
             }
