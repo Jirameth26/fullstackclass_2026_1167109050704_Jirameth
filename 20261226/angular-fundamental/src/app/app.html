@@ -1,0 +1,471 @@
+<div
+  class="theme-root"
+  [attr.data-theme]="phase()"
+  [class.is-bridging]="audioPhase() === 'ironman' && phase() === 'doom'"
+  [class.is-transforming]="isTransforming()"
+>
+  <!-- Background Stage: Smooth Cinema Crossfade (Doom Video -> Iron Man 2K HUD) -->
+  <div
+    class="doom-backdrop"
+    [class.is-faded]="phase() === 'ironman'"
+    aria-hidden="true"
+  >
+    <video
+      #bgVideo
+      class="doom-video"
+      autoplay
+      [muted]="true"
+      playsinline
+      preload="auto"
+      (loadedmetadata)="onBgVideoReady($event)"
+    >
+      <source src="/incursion-bg-171s.mp4" type="video/mp4" />
+    </video>
+    <div class="doom-vignette"></div>
+  </div>
+
+  @if (phase() === 'ironman') {
+    <div class="stark-backdrop" aria-hidden="true">
+      <video
+        class="stark-video"
+        autoplay
+        [muted]="true"
+        loop
+        playsinline
+        preload="auto"
+        (loadedmetadata)="onBgVideoReady($event)"
+      >
+        <source src="/ironman-bg.mp4" type="video/mp4" />
+      </video>
+      <div class="stark-vignette"></div>
+    </div>
+  }
+
+  <canvas class="dust-canvas" #dustCanvas aria-hidden="true"></canvas>
+
+  @if (audioPhase() === 'ironman' && phase() === 'doom') {
+    <div class="breach-overlay" role="alert" aria-live="assertive">
+      <div class="breach-vignette"></div>
+      <div class="breach-modal">
+        <div class="breach-hazard"></div>
+        <div class="breach-body">
+          <div class="breach-kicker">⚠ WARNING // PRIORITY ALPHA ⚠</div>
+          <div class="breach-headline">MULTIVERSE BREACH</div>
+          <div class="breach-sub">STARK PROTOCOL ENGAGING...</div>
+          <div class="breach-bar">
+            <div class="breach-bar-fill"></div>
+          </div>
+        </div>
+        <div class="breach-hazard"></div>
+      </div>
+    </div>
+  }
+
+  @if (phase() === 'ironman') {
+    <div class="jarvis-hud-corners" aria-hidden="true">
+      <div class="hud-corner corner-tl">
+        <span class="hud-tag">MARK LXXXV</span>
+        <span class="hud-sub">SYSTEMS ONLINE</span>
+      </div>
+      <div class="hud-corner corner-tr">
+        <span class="hud-tag">ARC REACTOR</span>
+        <span class="hud-sub">OUTPUT: 100%</span>
+      </div>
+      <div class="hud-corner corner-bl">
+        <span class="hud-tag">J.A.R.V.I.S.</span>
+        <span class="hud-sub">HUD SYNC ACTIVE</span>
+      </div>
+      <div class="hud-corner corner-br">
+        <span class="hud-tag">REPULSOR</span>
+        <span class="hud-sub">CALIBRATED</span>
+      </div>
+    </div>
+  }
+
+  @if (isTransforming()) {
+    <div class="transform-fx" aria-hidden="true">
+      <div class="anamorphic-flare"></div>
+      <div class="hud-lock-frame"></div>
+      <div class="jarvis-boot-banner">
+        <span class="boot-dot"></span>
+        <span>J.A.R.V.I.S. // MARK LXXXV SYSTEMS ONLINE</span>
+      </div>
+      <div class="reality-flash"></div>
+    </div>
+  }
+
+  <!-- Dual Pre-Mounted YouTube Players for Zero-Gap Seamless Handoff -->
+  <iframe
+    #doomYtFrame
+    class="yt-audio-frame"
+    [src]="doomYoutubeUrl"
+    title="Avengers Doomsday Theme"
+    allow="autoplay; encrypted-media"
+    (load)="onYtFrameLoad()"
+  ></iframe>
+  <iframe
+    #ironmanYtFrame
+    class="yt-audio-frame"
+    [src]="ironmanYoutubeUrl"
+    title="Iron Man Back in Black Theme"
+    allow="autoplay; encrypted-media"
+    (load)="onYtFrameLoad()"
+  ></iframe>
+
+  <main class="console-stage">
+    <div class="console-wrap">
+      <!-- Top-center overlapping pixel nameplate -->
+      <div class="nameplate">
+        <span class="nameplate-word">
+          {{ phase() === 'doom' ? 'DOOM' : 'STARK' }}
+        </span>
+
+        @if (phase() === 'doom') {
+          <svg
+            class="doom-mask-icon"
+            viewBox="0 0 16 16"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <rect x="3" y="0" width="10" height="2" fill="#1d6b3c" />
+            <rect x="2" y="2" width="12" height="2" fill="#25864c" />
+            <rect x="1" y="4" width="2" height="9" fill="#16522e" />
+            <rect x="13" y="4" width="2" height="9" fill="#16522e" />
+            <rect x="2" y="13" width="12" height="2" fill="#103d22" />
+            <rect x="3" y="3" width="10" height="10" fill="#8b97a0" />
+            <rect x="4" y="4" width="8" height="2" fill="#b4c0c8" />
+            <rect x="4" y="6" width="3" height="2" fill="#06140c" />
+            <rect x="9" y="6" width="3" height="2" fill="#06140c" />
+            <rect x="5" y="6" width="2" height="1" fill="#3ddc84" />
+            <rect x="9" y="6" width="2" height="1" fill="#3ddc84" />
+            <rect x="4" y="10" width="8" height="2" fill="#384148" />
+            <rect x="5" y="10" width="1" height="2" fill="#111619" />
+            <rect x="7" y="10" width="2" height="2" fill="#111619" />
+            <rect x="10" y="10" width="1" height="2" fill="#111619" />
+          </svg>
+        } @else {
+          <!-- 8-bit Iron Man Mk-85 Helmet -->
+          <svg
+            class="doom-mask-icon"
+            viewBox="0 0 16 16"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <!-- Crimson Armor Shell -->
+            <rect x="3" y="1" width="10" height="2" fill="#b81d24" />
+            <rect x="2" y="3" width="12" height="10" fill="#9e161d" />
+            <rect x="3" y="13" width="10" height="2" fill="#7c1016" />
+            <!-- Gold Faceplate -->
+            <rect x="4" y="3" width="8" height="10" fill="#f8b84e" />
+            <rect x="5" y="2" width="6" height="2" fill="#ffe08a" />
+            <rect x="6" y="3" width="4" height="2" fill="#9e161d" />
+            <!-- Glowing Cyan Eyes -->
+            <rect x="4" y="6" width="3" height="2" fill="#00d4ff" />
+            <rect x="9" y="6" width="3" height="2" fill="#00d4ff" />
+            <rect x="5" y="6" width="2" height="1" fill="#e0fbff" />
+            <rect x="9" y="6" width="2" height="1" fill="#e0fbff" />
+            <!-- Chin / Mouth Slit -->
+            <rect x="5" y="11" width="6" height="1" fill="#7c1016" />
+            <rect x="6" y="12" width="4" height="2" fill="#d99326" />
+          </svg>
+        }
+
+        <span class="nameplate-word">CALC</span>
+      </div>
+
+      <!-- Top-Left 8-bit Avengers Logo Badge (Double-click to preview Iron Man / Doom) -->
+      <div
+        class="corner-badge badge-left"
+        title="Avengers: Doomsday (Double-click to preview theme)"
+        (dblclick)="audioPhase() === 'doom' ? triggerIronManMode() : resetToDoomMode()"
+      >
+        <svg
+          class="avengers-logo-svg"
+          viewBox="0 0 16 16"
+          shape-rendering="crispEdges"
+          aria-hidden="true"
+        >
+          <rect x="5" y="2" width="6" height="1" fill="#0b140d" />
+          <rect x="3" y="3" width="2" height="1" fill="#0b140d" />
+          <rect x="11" y="3" width="2" height="1" fill="#0b140d" />
+          <rect x="2" y="4" width="1" height="2" fill="#0b140d" />
+          <rect x="13" y="4" width="1" height="2" fill="#0b140d" />
+          <rect x="1" y="6" width="1" height="4" fill="#0b140d" />
+          <rect x="14" y="6" width="1" height="4" fill="#0b140d" />
+          <rect x="2" y="10" width="1" height="2" fill="#0b140d" />
+          <rect x="13" y="10" width="1" height="1" fill="#0b140d" />
+          <rect x="3" y="12" width="2" height="1" fill="#0b140d" />
+          <rect x="5" y="13" width="5" height="1" fill="#0b140d" />
+          <rect x="8" y="1" width="2" height="2" fill="#0b140d" />
+          <rect x="7" y="3" width="2" height="2" fill="#0b140d" />
+          <rect x="6" y="5" width="2" height="2" fill="#0b140d" />
+          <rect x="5" y="7" width="2" height="2" fill="#0b140d" />
+          <rect x="4" y="9" width="2" height="2" fill="#0b140d" />
+          <rect x="3" y="11" width="2" height="3" fill="#0b140d" />
+          <rect x="2" y="13" width="2" height="2" fill="#0b140d" />
+          <rect x="9" y="2" width="2" height="10" fill="#0b140d" />
+          <rect x="6" y="9" width="5" height="2" fill="#0b140d" />
+          <rect x="11" y="8" width="1" height="4" fill="#0b140d" />
+          <rect x="12" y="9" width="1" height="2" fill="#0b140d" />
+        </svg>
+      </div>
+
+      <!-- Top-Right Pixel Emblem Badge -->
+      <div
+        class="corner-badge badge-right"
+        [title]="phase() === 'doom' ? 'Doomsday Protocol' : 'Mark LXXXV Arc Reactor'"
+      >
+        @if (phase() === 'doom') {
+          <svg
+            class="corner-mask-svg"
+            viewBox="0 0 12 12"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <rect x="2" y="1" width="8" height="10" fill="#1d1d1f" />
+            <rect x="3" y="2" width="6" height="8" fill="#6b7780" />
+            <rect x="3" y="4" width="2" height="2" fill="#3ddc84" />
+            <rect x="7" y="4" width="2" height="2" fill="#3ddc84" />
+            <rect x="4" y="8" width="4" height="1" fill="#111619" />
+          </svg>
+        } @else {
+          <!-- 8-bit Arc Reactor Icon -->
+          <svg
+            class="corner-mask-svg"
+            viewBox="0 0 12 12"
+            shape-rendering="crispEdges"
+            aria-hidden="true"
+          >
+            <rect x="3" y="1" width="6" height="10" fill="#0a2536" />
+            <rect x="1" y="3" width="10" height="6" fill="#0a2536" />
+            <rect x="3" y="2" width="6" height="8" fill="#00d4ff" />
+            <rect x="2" y="3" width="8" height="6" fill="#00d4ff" />
+            <rect x="4" y="4" width="4" height="4" fill="#e0fbff" />
+          </svg>
+        }
+      </div>
+
+      <!-- Main Pixel Bezel Frame -->
+      <div class="bezel-frame">
+        <!-- Inner CRT Viewport -->
+        <section class="crt-screen" (keydown.enter)="calculate()">
+          <div class="crt-rulers" aria-hidden="true"></div>
+          <div class="crt-scanlines" aria-hidden="true"></div>
+          @if (phase() === 'ironman') {
+            @for (p of repulsorPulse(); track p) {
+              <div class="repulsor-screen-flash" aria-hidden="true"></div>
+            }
+          }
+
+          <!-- CRT Top Status Bar -->
+          <div class="crt-header">
+            <div class="crt-title-group">
+              <span class="crt-title">
+                @if (audioPhase() === 'ironman' && phase() === 'doom') {
+                  SIGNAL OVERRIDE...
+                } @else {
+                  {{ phase() === 'doom' ? 'DOOM CALCULATOR' : 'J.A.R.V.I.S. CALC' }}
+                }
+              </span>
+              <span class="crt-cursor" aria-hidden="true"></span>
+            </div>
+            <span class="crt-status">
+              @if (audioPhase() === 'ironman' && phase() === 'doom') {
+                INCOMING: J.A.R.V.I.S.
+              } @else {
+                {{ phase() === 'doom' ? 'LATVERIA OS // ONLINE' : 'MARK LXXXV // ONLINE' }}
+              }
+            </span>
+          </div>
+
+          <!-- Result Readout -->
+          <div
+            class="crt-display"
+            [class.is-error]="latestList().length > 0 && latestList()[0].isError"
+            [class.is-copyable]="latestList().length > 0 && !latestList()[0].isError"
+            (click)="latestList().length > 0 && copyResult(latestList()[0])"
+          >
+            @if (copiedVisible()) {
+              <span class="copied-pill">COPIED!</span>
+            } @else if (easterEgg()) {
+              <span class="easter-egg-pill">{{ easterEgg() }}</span>
+            }
+
+            @if (latestList().length > 0) {
+              @for (latest of latestList(); track latest.id) {
+                <div class="display-meta">
+                  <span class="display-expr">
+                    {{ latest.num1 }} {{ latest.operator }} {{ latest.num2 }} =
+                  </span>
+                </div>
+                <div class="display-value">{{ displayResult() }}</div>
+              }
+            } @else {
+              <div class="display-meta">
+                <span class="display-expr">AWAITING INPUT...</span>
+              </div>
+              <div class="display-value is-idle">0</div>
+            }
+          </div>
+
+          <!-- 3 Textboxes (Required Exercise Inputs) -->
+          <div class="inputs-grid">
+            <div class="field">
+              <label class="field-label" for="num1">NUMBER 1</label>
+              <input
+                id="num1"
+                class="pixel-input"
+                type="number"
+                placeholder="0"
+                [(ngModel)]="num1"
+              />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="operator">OPERATOR</label>
+              <input
+                id="operator"
+                class="pixel-input input-center"
+                type="text"
+                placeholder="+"
+                maxlength="1"
+                [(ngModel)]="operator"
+              />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="num2">NUMBER 2</label>
+              <input
+                id="num2"
+                class="pixel-input"
+                type="number"
+                placeholder="0"
+                [(ngModel)]="num2"
+              />
+            </div>
+          </div>
+
+          <!-- Pixel Operator Selector Strip -->
+          <div class="op-row" role="group" aria-label="Operators">
+            @for (op of operators; track op) {
+              <button
+                type="button"
+                class="pixel-op-btn"
+                [class.is-active]="operator.trim() === op"
+                (click)="selectOperator(op)"
+              >
+                {{ op }}
+              </button>
+            }
+          </div>
+
+          <!-- Primary Gold Pixel CTA Button -->
+          <div class="cta-row">
+            <div class="cta-wrap">
+              @if (phase() === 'ironman') {
+                @for (p of repulsorPulse(); track p) {
+                  <span class="repulsor-wave" aria-hidden="true"></span>
+                }
+              }
+              <button type="button" class="pixel-cta-btn" (click)="calculate()">
+                CALCULATE
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Bezel Row: Recessed LED Ticker + Mute/Unmute Only -->
+        <div class="bezel-bottom-bar">
+          <div class="led-ticker" aria-label="Status ticker">
+            <div
+              class="led-progress"
+              [style.width.%]="songProgress()"
+              aria-hidden="true"
+            ></div>
+            <div class="led-track">
+              @if (phase() === 'doom') {
+                <span>
+                  LATVERIA TACTICAL CALC &nbsp;•&nbsp; JIRAMETH JUIKUMJORN 116710905070-4 &nbsp;•&nbsp; PATH TO AVENGERS: DOOMSDAY &nbsp;•&nbsp; DOOM COMMANDS PRECISION &nbsp;•&nbsp;
+                </span>
+                <span aria-hidden="true">
+                  LATVERIA TACTICAL CALC &nbsp;•&nbsp; JIRAMETH JUIKUMJORN 116710905070-4 &nbsp;•&nbsp; PATH TO AVENGERS: DOOMSDAY &nbsp;•&nbsp; DOOM COMMANDS PRECISION &nbsp;•&nbsp;
+                </span>
+              } @else {
+                <span>
+                  STARK INDUSTRIES TACTICAL HUD &nbsp;•&nbsp; JIRAMETH JUIKUMJORN 116710905070-4 &nbsp;•&nbsp; I AM IRON MAN &nbsp;•&nbsp; BACK IN BLACK &nbsp;•&nbsp;
+                </span>
+                <span aria-hidden="true">
+                  STARK INDUSTRIES TACTICAL HUD &nbsp;•&nbsp; JIRAMETH JUIKUMJORN 116710905070-4 &nbsp;•&nbsp; I AM IRON MAN &nbsp;•&nbsp; BACK IN BLACK &nbsp;•&nbsp;
+                </span>
+              }
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="pixel-audio-btn"
+            [class.is-playing]="!isMuted()"
+            [attr.aria-label]="isMuted() ? 'Unmute audio' : 'Mute audio'"
+            [title]="isMuted() ? 'Unmute Audio' : 'Mute Audio'"
+            (click)="toggleMute()"
+          >
+            @if (!isMuted()) {
+              <span class="eq-bars" aria-hidden="true">
+                <i class="bar b1"></i>
+                <i class="bar b2"></i>
+                <i class="bar b3"></i>
+                <i class="bar b4"></i>
+              </span>
+            } @else {
+              <svg
+                class="speaker-svg"
+                viewBox="0 0 16 16"
+                shape-rendering="crispEdges"
+                aria-hidden="true"
+              >
+                <rect x="2" y="6" width="3" height="4" fill="#1d1d1f" />
+                <rect x="5" y="4" width="2" height="8" fill="#1d1d1f" />
+                <rect x="7" y="2" width="2" height="12" fill="#1d1d1f" />
+                <rect x="11" y="5" width="2" height="2" fill="#ff453a" />
+                <rect x="13" y="7" width="2" height="2" fill="#ff453a" />
+                <rect x="11" y="9" width="2" height="2" fill="#ff453a" />
+                <rect x="13" y="5" width="2" height="2" fill="#ff453a" />
+                <rect x="11" y="7" width="2" height="2" fill="#ff453a" />
+                <rect x="13" y="9" width="2" height="2" fill="#ff453a" />
+              </svg>
+            }
+          </button>
+        </div>
+
+        <!-- Pixel Music Scrubber Bar -->
+        <div class="scrubber-bar">
+          <span class="time-readout">{{ formatTime(currentTimeSec()) }}</span>
+          <input
+            type="range"
+            class="pixel-scrubber"
+            min="0"
+            [max]="durationSec()"
+            [value]="currentTimeSec()"
+            step="0.5"
+            [style.--progress]="songProgress() + '%'"
+            aria-label="Seek music timeline"
+            (pointerdown)="onSeekStart()"
+            (input)="onSeekInput($event)"
+            (change)="onSeekCommit($event)"
+          />
+          <span class="time-readout">{{ formatTime(durationSec()) }}</span>
+        </div>
+      </div>
+
+      <!-- Dangling Under-Bezel Gold Pixel Tabs -->
+      <div class="under-bezel-tabs">
+        <div class="under-tab">
+          JIRAMETH JUIKUMJORN 116710905070-4
+        </div>
+        <button type="button" class="under-tab is-action" (click)="toggleMute()">
+          {{ isMuted() ? '🔇 UNMUTE AUDIO' : '🔊 MUTE AUDIO' }}
+        </button>
+      </div>
+    </div>
+  </main>
+</div>

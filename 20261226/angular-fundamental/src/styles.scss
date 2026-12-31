@@ -1,0 +1,46 @@
+:root {
+  --doom-bg: #05110a;
+  --doom-crt: #06140c;
+  --doom-crt-panel: rgba(6, 22, 13, 0.86);
+  --doom-steel: #5a656d;
+  --doom-steel-light: #818e98;
+  --doom-steel-dark: #343c42;
+  --doom-emerald: #3ddc84;
+  --doom-neon: #1eff00;
+  --doom-mint: #adffc2;
+  --doom-ice: #f1fff3;
+  --doom-gold: #f8b84e;
+  --doom-gold-light: #ffe08a;
+  --doom-gold-dark: #b9771c;
+  --doom-red: #ff453a;
+  --doom-font-pixel: 'Silkscreen', 'Courier New', monospace;
+  --doom-font-display: 'Press Start 2P', 'Silkscreen', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--doom-bg);
+  color: var(--doom-ice);
+  font-family: var(--doom-font-pixel);
+  -webkit-font-smoothing: none;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
